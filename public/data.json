@@ -1,0 +1,163 @@
+{
+  "generated_at": "2027-01-01T20:55:55+0800",
+  "count": 4,
+  "count_ipv4": 4,
+  "count_ipv6": 0,
+  "colo_buckets": {
+    "SLC": 4
+  },
+  "china_buckets": {
+    "CM": 0,
+    "CU": 0,
+    "CT": 0
+  },
+  "sources": {
+    "official": {
+      "source": "official",
+      "method": "cloudflare api/v4/ips",
+      "v4_prefixes": 15,
+      "v6_prefixes": 7
+    },
+    "bgp": {
+      "source": "bgp",
+      "collectors": {
+        "ripe_ris": 5904,
+        "routeviews_v4": 2713,
+        "routeviews_v6": 3265
+      },
+      "v4_prefixes": 2716,
+      "v6_prefixes": 3282
+    },
+    "community": {
+      "source": "community",
+      "providers": {
+        "ipdb_bestcf": 10,
+        "ipdb_bestproxy": 10,
+        "cmliu_pool": 4,
+        "bestcfip_v4": "error: HTTP Error 404: Not Found",
+        "bestcfip_v6": 41,
+        "cfnew_catalog": 129,
+        "wetest_v4": 15,
+        "wetest_v6": 15
+      }
+    }
+  },
+  "ips": [
+    {
+      "ip": "103.21.244.204",
+      "port": 2053,
+      "colo": "SLC",
+      "score": 69.17,
+      "success_rate": 1.0,
+      "connect_ms": 124.9,
+      "jitter_ms": 460.12,
+      "speed_mbps": 6.893,
+      "source": "segment_scan",
+      "endpoint_ok": false,
+      "carriers": {},
+      "china_rtt_ms": null,
+      "ports_alive": [
+        443,
+        2053,
+        2083,
+        2087,
+        2096,
+        8443
+      ],
+      "p95_ms": 1149.79,
+      "loss_rate": 0.0,
+      "streak": 1,
+      "segment": "103.21.244.0/24",
+      "segment_score": 1.0,
+      "colo_drift": 0,
+      "port_redundancy": 6
+    },
+    {
+      "ip": "173.245.49.184",
+      "port": 2053,
+      "colo": "SLC",
+      "score": 67.87,
+      "success_rate": 1.0,
+      "connect_ms": 125.76,
+      "jitter_ms": 460.31,
+      "speed_mbps": 3.033,
+      "source": "history_neighborhood",
+      "endpoint_ok": false,
+      "carriers": {},
+      "china_rtt_ms": null,
+      "ports_alive": [
+        443,
+        2053,
+        2083,
+        2087,
+        2096,
+        8443
+      ],
+      "p95_ms": 1150.4,
+      "loss_rate": 0.0,
+      "streak": 4,
+      "segment": "173.245.49.0/24",
+      "segment_score": 0.2,
+      "colo_drift": 0,
+      "port_redundancy": 6
+    },
+    {
+      "ip": "103.21.244.137",
+      "port": 443,
+      "colo": "SLC",
+      "score": 66.75,
+      "success_rate": 1.0,
+      "connect_ms": 140.4,
+      "jitter_ms": 384.09,
+      "speed_mbps": 4.303,
+      "source": "segment_scan",
+      "endpoint_ok": false,
+      "carriers": {},
+      "china_rtt_ms": null,
+      "ports_alive": [
+        443,
+        2053,
+        2083,
+        2087,
+        2096,
+        8443
+      ],
+      "p95_ms": 1165.49,
+      "loss_rate": 0.0,
+      "streak": 1,
+      "segment": "103.21.244.0/24",
+      "segment_score": 1.0,
+      "colo_drift": 0,
+      "port_redundancy": 6
+    },
+    {
+      "ip": "5.10.215.114",
+      "port": 2053,
+      "colo": "SLC",
+      "score": 62.99,
+      "success_rate": 1.0,
+      "connect_ms": 125.65,
+      "jitter_ms": 459.66,
+      "speed_mbps": 4.888,
+      "source": "bgp_ris",
+      "endpoint_ok": false,
+      "carriers": {},
+      "china_rtt_ms": null,
+      "ports_alive": [
+        443,
+        2053,
+        2083,
+        2087,
+        2096,
+        8443
+      ],
+      "p95_ms": 1148.63,
+      "loss_rate": 0.0,
+      "streak": 1,
+      "segment": "5.10.215.0/24",
+      "segment_score": 0.05,
+      "colo_drift": 0,
+      "port_redundancy": 6
+    }
+  ]
+}

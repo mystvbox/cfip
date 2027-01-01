@@ -1,0 +1,81 @@
+name: Scan
+
+# 主扫描：每 4 小时一轮（UTC 奇数点 17 分，避开整点拥堵），也支持手动触发。
+# 只监听 schedule / workflow_dispatch —— 自己提交产物不会反过来触发自己，杜绝死循环。
+
+on:
+  schedule:
+    - cron: "17 3,7,11,15,19,23 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "IPv4 候选上限（留空=全量；调试时填 48）"
+        required: false
+        default: ""
+      no_china:
+        description: "跳过大陆三网探测（省 Globalping 额度）"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+
+# 同一时刻只允许一轮扫描，排队而非并发（防止探测被打爆、防止两个 job 抢着提交）
+concurrency:
+  group: cfip-scan
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Quality gate（单元测试）
+        run: python -m unittest discover -s tests -v
+
+      - name: Scan
+        id: scan
+        env:
+          GLOBALPING_TOKEN: ${{ secrets.GLOBALPING_TOKEN }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
+          if [ "${{ inputs.no_china }}" = "true" ]; then ARGS="$ARGS --no-china"; fi
+          echo "running: python main.py $ARGS"
+          python main.py $ARGS
+
+      - name: Commit results
+        if: steps.scan.outcome == 'success'
+        run: |
+          set -e
+          git config user.name  "cfip-forge-bot"
+          git config user.email "cfip-forge-bot@users.noreply.github.com"
+          git add public state
+          if git diff --cached --quiet; then
+            echo "本轮无变化，跳过提交"
+            exit 0
+          fi
+          COUNT=$(python -c "import json;print(json.load(open('public/scan-state.json'))['published'])")
+          V4=$(python -c "import json;print(json.load(open('public/scan-state.json'))['ipv4'])")
+          V6=$(python -c "import json;print(json.load(open('public/scan-state.json'))['ipv6'])")
+          CN=$(python -c "import json;print(json.load(open('public/scan-state.json'))['china_verified'])")
+          git commit -m "chore(scan): publish ${COUNT} ips (v4=${V4} v6=${V6} china_verified=${CN})"
+          git push
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### 扫描结果" >> $GITHUB_STEP_SUMMARY
+          python3 scripts/summary.py >> $GITHUB_STEP_SUMMARY

@@ -1,0 +1,150 @@
+{
+  "identity": {
+    "project": "CFIP-Forge",
+    "user_agent": "CFIP-Forge/1.0 (+https://github.com/OWNER/REPO)",
+    "publish_base": "https://raw.githubusercontent.com/OWNER/REPO/main/public"
+  },
+  "targets": {
+    "trace_host": "www.cloudflare.com",
+    "trace_path": "/cdn-cgi/trace",
+    "ports": [
+      443,
+      2053,
+      8443
+    ],
+    "endpoint_probe": {
+      "enabled": false,
+      "note": "填你自己的 Worker/反代域名后改为 true。L3 会把连接 DNS-Pin 到候选 IP，响应体必须等于 expect_body 才算真可用",
+      "host": "",
+      "expect_body": "hello"
+    },
+    "preferred_colos": [],
+    "allowed_colos": [],
+    "blocked_colos": [
+      "BOM",
+      "MAA",
+      "DEL",
+      "AMS",
+      "FRA",
+      "CPH",
+      "DUB",
+      "LHR",
+      "CDG",
+      "MAD",
+      "WAW",
+      "SOF",
+      "BUD",
+      "OTP",
+      "ARN",
+      "HEL",
+      "ZRH",
+      "MUC",
+      "BRU",
+      "VIE",
+      "LIS",
+      "PRG",
+      "IST",
+      "TLV",
+      "JNB",
+      "GRU",
+      "EZE",
+      "SYD",
+      "MEL"
+    ]
+  },
+  "source_weights": {
+    "history": 1.0,
+    "official_ranges": 0.9,
+    "bgp_ris": 0.85,
+    "neighborhood": 0.8,
+    "community": 0.4,
+    "user_submitted": 0.6
+  },
+  "sampling": {
+    "max_candidates_v4": 512,
+    "max_candidates_v6": 128,
+    "per_official_range": 24,
+    "per_bgp_prefix": 1,
+    "history_neighborhood_size": 256,
+    "history_neighborhood_ratio": 0.5,
+    "community_seed_cap": 64,
+    "segment_scan_networks": 3,
+    "segment_scan_per_net": 128
+  },
+  "probe": {
+    "concurrency": 40,
+    "timeout_seconds": 3.0,
+    "rounds": 6,
+    "min_success_rate": 0.6,
+    "tls_sni": "www.cloudflare.com",
+    "speed_test": {
+      "enabled": true,
+      "rounds": 2,
+      "bytes": 524288,
+      "top_n": 24,
+      "streams": 4
+    },
+    "ports": [
+      443,
+      2053,
+      2083,
+      2087,
+      2096,
+      8443
+    ],
+    "port_matrix_timeout": 2.0,
+    "max_rtt_ms": 150,
+    "speed_min_mbps": 3.0
+  },
+  "china_probe": {
+    "enabled": true,
+    "provider": "globalping",
+    "token_env": "GLOBALPING_TOKEN",
+    "budget": 30,
+    "probes_per_ip": 6,
+    "wait_seconds": 45,
+    "concurrency": 5,
+    "target_selection": "top_diverse"
+  },
+  "score": {
+    "w_success": 0.42,
+    "w_latency": 0.4,
+    "w_speed": 0.05,
+    "w_history": 0.1,
+    "jitter_penalty": 0.6,
+    "publish_top": [
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "china_publish_top": [
+      10,
+      20
+    ],
+    "china_neutral": 0.35,
+    "china_evidence_bonus": 2.0,
+    "china_delta_per_norm": 15.0,
+    "colo_bonus": 4.0,
+    "segment_bonus": 5.0,
+    "loss_penalty": 8.0,
+    "p95_penalty": 6.0,
+    "streak_bonus": 4.0,
+    "colo_drift_penalty": 5.0,
+    "port_redundancy_bonus": 3.0
+  },
+  "publish": {
+    "remark": "CFIP-Forge",
+    "csv_columns": [
+      "IP 地址",
+      "已发送",
+      "已接收",
+      "丢包率",
+      "平均延迟",
+      "下载速度 (MB/s)",
+      "地区码"
+    ]
+  },
+  "min_publish": 3
+}

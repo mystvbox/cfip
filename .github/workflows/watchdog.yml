@@ -1,0 +1,61 @@
+name: Watchdog
+
+# 每 15 分钟检查一次「结果是否过期」，过期且没有扫描在跑时才补跑。
+# 这是 cf-IP 的设计：定时任务在某些时段会被 GitHub 丢弃（尤其整点），
+# 单纯依赖 cron 会留下 6~8 小时的空窗，watchdog 专门补这个洞。
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 检查新鲜度
+        id: freshness
+        run: |
+          if python3 scripts/watchdog.py public/scan-state.json; then
+            echo "stale=false" >> $GITHUB_OUTPUT
+          else
+            echo "stale=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 检查是否有扫描在跑
+        id: inflight
+        if: steps.freshness.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RUNNING=$(gh run list --workflow=scan.yml --status=in_progress --json databaseId --jq 'length' || echo 0)
+          QUEUED=$(gh run list --workflow=scan.yml --status=queued      --json databaseId --jq 'length' || echo 0)
+          echo "running=$RUNNING queued=$QUEUED"
+          if [ "$RUNNING" -gt 0 ] || [ "$QUEUED" -gt 0 ]; then
+            echo "busy=true" >> $GITHUB_OUTPUT
+          else
+            echo "busy=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 补跑一轮扫描
+        if: steps.freshness.outputs.stale == 'true' && steps.inflight.outputs.busy == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "结果已过期，触发 Scan"
+          gh workflow run scan.yml --ref ${{ github.ref_name }}
+
+      - name: 结论
+        if: always()
+        run: |
+          echo "### Watchdog" >> $GITHUB_STEP_SUMMARY
+          echo "- 过期：${{ steps.freshness.outputs.stale }}" >> $GITHUB_STEP_SUMMARY
+          echo "- 有扫描在跑：${{ steps.inflight.outputs.busy }}" >> $GITHUB_STEP_SUMMARY

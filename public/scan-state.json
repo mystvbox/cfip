@@ -1,0 +1,61 @@
+{
+  "last_success_epoch": 1798808155,
+  "last_success_iso": "2027-01-01T20:55:55+0800",
+  "published": 4,
+  "ipv4": 4,
+  "ipv6": 0,
+  "china_verified": 0,
+  "china_buckets": {
+    "CM": 0,
+    "CU": 0,
+    "CT": 0
+  },
+  "stats": {
+    "candidates_ipv4": 40,
+    "candidates_ipv6": 20,
+    "endpoint_probe": {
+      "enabled": false
+    },
+    "egress": {
+      "ok": true,
+      "ip": "187.52.42.54",
+      "loc": "US",
+      "colo": "LAX",
+      "overseas": true
+    },
+    "sources": {
+      "official": {
+        "source": "official",
+        "method": "cloudflare api/v4/ips",
+        "v4_prefixes": 15,
+        "v6_prefixes": 7
+      },
+      "bgp": {
+        "source": "bgp",
+        "collectors": {
+          "ripe_ris": 5904,
+          "routeviews_v4": 2713,
+          "routeviews_v6": 3265
+        },
+        "v4_prefixes": 2716,
+        "v6_prefixes": 3282
+      },
+      "community": {
+        "source": "community",
+        "providers": {
+          "ipdb_bestcf": 10,
+          "ipdb_bestproxy": 10,
+          "cmliu_pool": 4,
+          "bestcfip_v4": "error: HTTP Error 404: Not Found",
+          "bestcfip_v6": 41,
+          "cfnew_catalog": 129,
+          "wetest_v4": 15,
+          "wetest_v6": 15
+        }
+      }
+    },
+    "survived_l1_l4": 30,
+    "published": 4,
+    "duration_seconds": 15.3
+  }
+}
