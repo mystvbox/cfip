@@ -100,6 +100,21 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
     w_history = float(w["w_history"])
     # 三网走独立加减分，不再进入归一化分母
     max_rtt = float((config.get("probe") or {}).get("max_rtt_ms") or 0)
+    # 门槛自适应：配置值是「以正常链路为前提」定的（大陆直连 HKG 30~60ms）。
+    # 一旦这条链路整体绕远（例如联通 IPv6 落到 LAX，实测 200ms 起），
+    # 固定门槛会把全部候选一刀砍光 —— 输出 0 个对谁都没意义。
+    # 这里检测「本轮最快的地址都过不了门槛」，就按最快值的 1.5 倍放宽并告警。
+    conns_all = sorted(
+        float(c["connect_ms"]) for c in candidates
+        if c.get("connect_ms") is not None and c.get("colo")
+    )
+    if max_rtt and conns_all and conns_all[0] > max_rtt:
+        auto = min(conns_all[0] * 1.5, 1200.0)
+        log.warn(
+            f"RTT 门槛 {max_rtt:.0f}ms 比本轮最快地址还小（最快 {conns_all[0]:.0f}ms），"
+            f"说明这条出口整体绕远，门槛自动放宽到 {auto:.0f}ms"
+        )
+        max_rtt = auto
     speed_min = float((config.get("probe") or {}).get("speed_min_mbps") or 0)
     w_base = w_success + w_latency + w_speed + w_history
     delta_per_norm = float(w.get("china_delta_per_norm", 15.0))

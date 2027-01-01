@@ -15,6 +15,7 @@ import ipaddress
 import json
 import re
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Iterable
 
 from . import log
@@ -199,15 +200,37 @@ def fetch_community_seeds(ua: str) -> tuple[list[dict], dict]:
         ("bestcfip_v4", BESTCFIP_V4),
         ("bestcfip_v6", BESTCFIP_V6),
     ]
-    for name, url in jobs:
+    # 并发拉取：这 8 个源里只要有一个慢，串行就会把整轮拖到 4 分钟以上
+    # （实测串行 235 秒，几乎全耗在超时等待上）。并发 + 10 秒超时是唯一合理的做法。
+    def _fetch_plain(name: str, url: str) -> tuple[str, list[dict], str]:
         try:
-            items = parse_plain_hosts(http_get(url, ua, timeout=20))
+            body = http_get(url, ua, timeout=10)
+            if name.startswith("wetest"):
+                # wetest 是 HTML 表格，用纯文本解析器读不出来，直接抓 CF 段内的 IP
+                items = [
+                    {"ip": ip, "port": 443, "remark": "", "source": name}
+                    for ip in re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", body)
+                    if is_public_v4(ip)
+                ]
+                return name, items, ""
+            items = parse_plain_hosts(body)
             for it in items:
                 it["source"] = name
-            seeds.extend(items)
-            meta["providers"][name] = len(items)
+            return name, items, ""
         except Exception as exc:
-            meta["providers"][name] = f"error: {exc}"
+            return name, [], str(exc)
+
+    plain_jobs = list(jobs) + [("wetest_v4", WETEST_V4), ("wetest_v6", WETEST_V6)]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for name, items, err in pool.map(lambda job: _fetch_plain(*job), plain_jobs):
+            if err:
+                meta["providers"][name] = f"error: {err}"
+            elif name.startswith("wetest"):
+                seeds.extend(items)
+                meta["providers"][name] = len(items)
+            else:
+                seeds.extend(items)
+                meta["providers"][name] = len(items)
 
     # cfnew 的 catalog 自带 isp / colo 标注，是社区源里信息量最高的一个
     try:
@@ -226,22 +249,6 @@ def fetch_community_seeds(ua: str) -> tuple[list[dict], dict]:
     except Exception as exc:
         meta["providers"]["cfnew_catalog"] = f"error: {exc}"
 
-    # wetest 页面是 HTML 表格，粗暴抓 CF 段内的 IP 即可
-    for name, url in (("wetest_v4", WETEST_V4), ("wetest_v6", WETEST_V6)):
-        try:
-            html = http_get(url, ua, timeout=20)
-            found = 0
-            for ip in re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", html):
-                if is_public_v4(ip):
-                    seeds.append({"ip": ip, "port": 443, "remark": "", "source": name})
-                    found += 1
-            for ip in re.findall(r"\b(?:[0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F:]{0,15}\b", html):
-                if is_public_v6(ip):
-                    seeds.append({"ip": ip, "port": 443, "remark": "", "source": name})
-                    found += 1
-            meta["providers"][name] = found
-        except Exception as exc:
-            meta["providers"][name] = f"error: {exc}"
 
     return seeds, meta
 

@@ -1,6 +1,15 @@
 import sys
 import time
 
+# Windows 控制台默认是 GBK(cp936)，而日志里带 → Δ — · 这类符号，
+# 直接 print 会抛 UnicodeEncodeError 把整轮扫描打断（在 cmd 里跑就是这个死法）。
+# 这里在任何输出发生之前强制 UTF-8 + 可替换，保证换任何代码页都能跑完。
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 _T0 = time.time()
 
 

@@ -213,6 +213,17 @@ class TestScore(unittest.TestCase):
                            "多端口冗余应加分")
         self.assertEqual(by2["2.2.2.2"]["port_redundancy"], 3)
 
+    def test_rtt_gate_adapts_on_slow_link(self):
+        """链路整体绕远时，固定门槛应当自动放宽，而不是把候选全砍光。"""
+        cfg = self._config()
+        cfg["probe"]["max_rtt_ms"] = 150
+        cfg["probe"]["speed_min_mbps"] = 0
+        base = {"colo": "LAX", "success_rate": 0.9, "speed_mbps": 10, "jitter_ms": 1.0}
+        cands = [dict(base, ip=f"10.0.0.{i}", connect_ms=200 + i * 10) for i in range(1, 6)]
+        out = score.score_all(cands, cfg, {"ips": {}})
+        self.assertTrue(out, "最快 200ms 高于门槛 150ms 时，应自动放宽而不是零合格")
+        self.assertEqual(len(out), 5)
+
     def test_carrier_buckets(self):
         scored = [
             {"ip": "1.1.1.1", "carrier_qualified": ["CM", "CU"],
