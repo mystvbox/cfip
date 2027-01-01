@@ -1,14 +1,14 @@
 {
-  "last_success_epoch": 1798837105,
-  "last_success_iso": "2027-01-01T20:58:25+0000",
-  "published": 22,
-  "ipv4": 22,
+  "last_success_epoch": 1798839722,
+  "last_success_iso": "2027-01-01T21:42:02+0000",
+  "published": 24,
+  "ipv4": 24,
   "ipv6": 0,
-  "china_verified": 9,
+  "china_verified": 10,
   "china_buckets": {
     "CM": 0,
     "CU": 0,
-    "CT": 9
+    "CT": 10
   },
   "stats": {
     "candidates_ipv4": 512,
@@ -18,9 +18,9 @@
     },
     "egress": {
       "ok": true,
-      "ip": "4.154.166.150",
+      "ip": "172.193.11.109",
       "loc": "US",
-      "colo": "SEA",
+      "colo": "IAD",
       "overseas": true
     },
     "sources": {
@@ -54,9 +54,9 @@
         }
       }
     },
-    "survived_l1_l4": 203,
-    "china_verified": 9,
-    "published": 22,
-    "duration_seconds": 53.9
+    "survived_l1_l4": 200,
+    "china_verified": 10,
+    "published": 24,
+    "duration_seconds": 44.5
   }
 }
