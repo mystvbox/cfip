@@ -1,9 +1,9 @@
 {
-  "last_success_epoch": 1798880976,
-  "last_success_iso": "2027-01-02T17:09:36+0800",
-  "published": 135,
-  "ipv4": 107,
-  "ipv6": 28,
+  "last_success_epoch": 1798884398,
+  "last_success_iso": "2027-01-02T18:06:38+0800",
+  "published": 137,
+  "ipv4": 105,
+  "ipv6": 32,
   "china_verified": 0,
   "china_buckets": {
     "CM": 0,
@@ -43,21 +43,21 @@
       "community": {
         "source": "community",
         "providers": {
-          "ipdb_bestcf": 10,
-          "ipdb_bestproxy": "error: The read operation timed out",
-          "cmliu_pool": "error: The read operation timed out",
-          "bestcfip_v4": 107,
-          "bestcfip_v6": "error: The read operation timed out",
-          "ipdb_bestcfv6": 10,
-          "cmliu_ipv6": 6,
+          "ipdb_bestcf": "error: The read operation timed out",
+          "ipdb_bestproxy": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
+          "cmliu_pool": 4,
+          "bestcfip_v4": "error: The read operation timed out",
+          "bestcfip_v6": 41,
+          "ipdb_bestcfv6": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
+          "cmliu_ipv6": "error: The read operation timed out",
           "wetest_v4": 15,
           "wetest_v6": 15,
           "cfnew_catalog": 129
         }
       }
     },
-    "survived_l1_l4": 151,
-    "published": 135,
-    "duration_seconds": 445.4
+    "survived_l1_l4": 139,
+    "published": 137,
+    "duration_seconds": 412.9
   }
 }
