@@ -366,6 +366,37 @@ class TestPublish(unittest.TestCase):
             seg_line = open(os.path.join(tmp, "segment", "top2.txt"), encoding="utf-8").readline()
             self.assertIn("/24", seg_line, "段分档备注应写清 /24")
 
+    def test_build_index_only_china_with_copy_buttons(self):
+        """订阅页只出三网档位、每条链接带复制键、全量文件收录全部合格地址。"""
+        scored = [
+            {"ip": "104.16.0.1", "port": 443, "colo": "HKG", "score": 90,
+             "carrier_qualified": ["CM", "CT"], "carriers": {"CM": {"rtt_ms": 40}, "CT": {"rtt_ms": 60}}},
+            {"ip": "104.16.0.2", "port": 443, "colo": "HKG", "score": 80,
+             "carrier_qualified": ["CU"], "carriers": {"CU": {"rtt_ms": 30}}},
+            {"ip": "104.16.0.3", "port": 443, "colo": "HKG", "score": 70,
+             "carrier_qualified": [], "carriers": {}},
+        ]
+        carriers = {"CM": scored[:1], "CU": scored[1:2], "CT": scored[:1]}
+        cfg = {
+            "identity": {"publish_base": "https://example.com/public"},
+            "score": {"china_publish_top": [10, 20]},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = publish.build_index(scored, carriers, cfg, tmp)
+            self.assertEqual(path, os.path.join(tmp, "index.html"))
+            html = open(path, encoding="utf-8").read()
+            # 三网全量链接齐全，且带真实计数（CM/CT 各 1、CU 1、双通 0、任一 2）
+            self.assertIn("https://example.com/public/china/cm.txt", html)
+            self.assertIn("https://example.com/public/china/cu.txt", html)
+            self.assertIn("https://example.com/public/china/ct.txt", html)
+            self.assertIn("https://example.com/public/china/cm-cu.txt", html)
+            self.assertIn("https://example.com/public/china/all.txt", html)
+            self.assertIn("暂无合格地址", html, "双通本轮无人合格应明确标注")
+            # 每条链接都有复制键，且不出现主订阅 ip/top 链接
+            self.assertEqual(html.count('class="copy"'), 13)
+            self.assertNotIn("/ip/top", html)
+            self.assertIn("copyLink", html)
+
     def test_csv_speed_is_mbs_not_mbps(self):
         """CFST 兼容 CSV 的「下载速度」列单位是 MB/s：测速层产出 Mbps，必须 ÷8 换算，
         未测速写空单元格而不是 0.00。"""

@@ -1,14 +1,14 @@
 {
-  "last_success_epoch": 1798857653,
-  "last_success_iso": "2027-01-02T10:40:53+0800",
-  "published": 144,
-  "ipv4": 144,
+  "last_success_epoch": 1798859402,
+  "last_success_iso": "2027-01-02T11:10:02+0800",
+  "published": 129,
+  "ipv4": 129,
   "ipv6": 0,
-  "china_verified": 0,
+  "china_verified": 23,
   "china_buckets": {
-    "CM": 0,
+    "CM": 3,
     "CU": 0,
-    "CT": 0
+    "CT": 23
   },
   "stats": {
     "candidates_ipv4": 300,
@@ -33,29 +33,30 @@
       "bgp": {
         "source": "bgp",
         "collectors": {
-          "ripe_ris": "error: The read operation timed out",
+          "ripe_ris": 5904,
           "routeviews_v4": 2713,
           "routeviews_v6": 3265
         },
-        "v4_prefixes": 2713,
-        "v6_prefixes": 3265
+        "v4_prefixes": 2716,
+        "v6_prefixes": 3282
       },
       "community": {
         "source": "community",
         "providers": {
           "ipdb_bestcf": 10,
           "ipdb_bestproxy": 10,
-          "cmliu_pool": 4,
-          "bestcfip_v4": "error: The read operation timed out",
-          "bestcfip_v6": 40,
+          "cmliu_pool": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
+          "bestcfip_v4": "error: HTTP Error 404: Not Found",
+          "bestcfip_v6": "error: The read operation timed out",
           "wetest_v4": 15,
           "wetest_v6": 0,
           "cfnew_catalog": 129
         }
       }
     },
-    "survived_l1_l4": 144,
-    "published": 144,
-    "duration_seconds": 314.8
+    "survived_l1_l4": 129,
+    "china_verified": 23,
+    "published": 129,
+    "duration_seconds": 345.4
   }
 }

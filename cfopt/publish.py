@@ -82,6 +82,114 @@ def _write_list(path: str, items: list[dict], tag_fn=None) -> None:
             fh.write(_fmt_host(item, tag_fn(item) if tag_fn else None) + "\n")
 
 
+def build_index(
+    scored: list[dict],
+    carriers: dict,
+    config: dict,
+    root: str,
+) -> str:
+    """生成 public/index.html：只列三网档位，每条链接带复制键。
+
+    订阅页只出三网档（移动 / 联通 / 电信 / 双通 / 任一），全量文件收录全部
+    合格地址（不截断）；top10/top20 是子集，另列。计数取自本轮发布数据。
+    """
+    base = str((config.get("identity") or {}).get("publish_base") or "").rstrip("/")
+    generated = time.strftime("%Y-%m-%d %H:%M:%S %z")
+
+    def _carrier_rtt(item: dict, carrier: str) -> float:
+        return float(((item.get("carriers") or {}).get(carrier) or {}).get("rtt_ms") or 9999)
+
+    dual = sorted(
+        (x for x in scored if {"CM", "CU"} <= set(x.get("carrier_qualified") or [])),
+        key=lambda x: _carrier_rtt(x, "CM") + _carrier_rtt(x, "CU"),
+    )
+    china_all = sorted(
+        (x for x in scored if x.get("carrier_qualified")), key=lambda x: -x["score"]
+    )
+    china_tops = [int(n) for n in (config["score"].get("china_publish_top") or [10, 20])]
+
+    rows: list[tuple[str, str, int]] = []  # (label, url, count)
+    for carrier, cn in (("CM", "移动"), ("CU", "联通"), ("CT", "电信")):
+        items = sorted(carriers.get(carrier) or [], key=lambda x, c=carrier: _carrier_rtt(x, c))
+        rows.append((f"{cn} · 全量", f"{base}/china/{carrier.lower()}.txt", len(items)))
+        for n in china_tops:
+            rows.append((f"{cn} · 前 {n}", f"{base}/china/{carrier.lower()}-top{n}.txt",
+                         min(n, len(items))))
+    rows.append(("移动+联通双通 · 全量", f"{base}/china/cm-cu.txt", len(dual)))
+    for n in china_tops:
+        rows.append((f"移动+联通双通 · 前 {n}", f"{base}/china/cm-cu-top{n}.txt",
+                     min(n, len(dual))))
+    rows.append(("任一运营商合格 · 全量", f"{base}/china/all.txt", len(china_all)))
+
+    def _row(label: str, url: str, count: int) -> str:
+        badge = f'<span class="count">{count} 条</span>' if count else \
+            '<span class="count empty">暂无合格地址</span>'
+        return (
+            f'<li><div class="item"><span class="label">{label}</span>'
+            f'<code class="url" id="url-{abs(hash(url))}">{url}</code>{badge}'
+            f'<button class="copy" data-url="{url}" onclick="copyLink(this)">复制</button>'
+            f'</div></li>'
+        )
+
+    items_html = "\n".join(_row(*r) for r in rows)
+    html = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFIP-Forge · 三网优选订阅</title>
+<style>
+  body {{ font-family: system-ui, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; color: #1f2937; }}
+  h1 {{ font-size: 22px; margin-bottom: 4px; }}
+  .meta {{ color: #6b7280; font-size: 13px; margin-bottom: 20px; }}
+  ul {{ list-style: none; padding: 0; margin: 0; }}
+  .item {{ display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+           border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 8px; background: #fff; }}
+  .label {{ font-weight: 600; white-space: nowrap; min-width: 150px; }}
+  .url {{ flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+         color: #2563eb; font-size: 13px; }}
+  .count {{ font-size: 12px; color: #059669; white-space: nowrap; }}
+  .count.empty {{ color: #9ca3af; }}
+  .copy {{ padding: 6px 14px; border: 1px solid #2563eb; color: #2563eb; background: #fff;
+          border-radius: 6px; cursor: pointer; white-space: nowrap; }}
+  .copy:hover {{ background: #2563eb; color: #fff; }}
+  .note {{ color: #6b7280; font-size: 13px; line-height: 1.7; margin-top: 24px; }}
+</style>
+</head>
+<body>
+<h1>CFIP-Forge · 三网优选订阅</h1>
+<p class="meta">生成于 {generated} · 本轮合格 {len(scored)} 条 · 三网已验证 {len(china_all)} 条</p>
+<ul>
+{items_html}
+</ul>
+<p class="note">每条链接对应一个订阅文件，格式为 <code>IP:端口#备注</code>，可直接填入 edgetunnel / WorkerVless2sub 等客户端。
+三网档位只收录拿到大陆真实探针（Globalping）证据的地址；某运营商本轮无合格地址时文件为空、计数显示「暂无合格地址」。
+文件由 GitHub Actions 每 4 小时自动重扫更新。</p>
+<script>
+async function copyLink(btn) {{
+  const url = btn.getAttribute('data-url');
+  try {{
+    await navigator.clipboard.writeText(url);
+  }} catch (e) {{
+    const ta = document.createElement('textarea');
+    ta.value = url; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }}
+  const old = btn.textContent;
+  btn.textContent = '已复制 ✓';
+  setTimeout(() => {{ btn.textContent = old; }}, 1500);
+}}
+</script>
+</body>
+</html>
+"""
+    path = os.path.join(root, "index.html")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+    log.info(f"subscription page: {len(rows)} links")
+    return path
+
+
 def build_tree(
     scored: list[dict],
     buckets: dict,
@@ -263,6 +371,9 @@ def build_tree(
     with open(data_path, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=2)
     made.append(data_path)
+
+    # 订阅页：只出三网档位，每条链接带复制键
+    made.append(build_index(scored, carriers, config, root))
     return made
 
 
