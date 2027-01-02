@@ -149,8 +149,22 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
     scored: list[dict] = []
     dropped_rtt = 0
     dropped_speed = 0
+    dropped_stability = 0
     for c in candidates:
         if c.get("success_rate", 0) < min_rate or not c.get("colo"):
+            continue
+        # 稳定性硬门槛（对标 VPS789：丢包权重最高）：6 轮里挂 2 次以上、
+        # 抖动 >200ms、p95 > 中位数 2.2 倍的地址，用户端必然「时快时慢」，
+        # 只扣分不够，必须直接淘汰。
+        if float(c.get("loss_rate") or 0.0) > float(w.get("max_loss_rate", 0.34)):
+            dropped_stability += 1
+            continue
+        if float(c.get("jitter_ms") or 0.0) > float(w.get("max_jitter_ms", 200.0)):
+            dropped_stability += 1
+            continue
+        _p50, _p95 = float(c.get("connect_ms") or 0), float(c.get("p95_ms") or 0)
+        if _p50 and _p95 and _p95 > _p50 * float(w.get("max_p95_ratio", 2.2)):
+            dropped_stability += 1
             continue
         # RTT 硬门槛：大陆直连 HKG 正常 30~60ms，超过 150ms 基本就是绕路，
         # 这类地址带宽再好，交互体验也是灾难（握手/首包全按这个延迟走）。
@@ -163,7 +177,13 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
         if speed_min and c.get("speed_mbps") is not None and float(c["speed_mbps"]) < speed_min:
             dropped_speed += 1
             continue
-        lat = latency_norm(c.get("connect_ms"))
+        # 延迟主口径：有大陆探针证据时用 china_rtt（用户真实路径），
+        # 本地 RTT 只在没证据时兜底。本地出口（联通 IPv6→LAX）所有地址
+        # 都是 350~500ms，用它排序等于在噪声里挑——这是榜单质量差的头号根因。
+        if c.get("china_verified") and c.get("china_rtt_ms"):
+            lat = latency_norm(float(c["china_rtt_ms"]))
+        else:
+            lat = latency_norm(c.get("connect_ms"))
         spd = speed_norm(c.get("speed_mbps")) if c.get("speed_mbps") is not None else None
         hist = history_factor(c["ip"], history)
         base_sum = (
@@ -188,6 +208,19 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
         if c.get("china_verified") and c.get("china_rtt_ms"):
             china = latency_norm(float(c["china_rtt_ms"]))
             raw += delta_per_norm * (china - china_neutral)
+            # 大陆探针看到的落地 POP：近 POP（HKG/NRT/SIN）加分，远 POP（LAX/SJC）减分。
+            # 本地出口看不到这个维度，Globalping 的 trace body 里有 colo=。
+            near = set(w.get("near_colos") or [])
+            far = set(w.get("far_colos") or [])
+            hit_colos = {
+                str(v.get("colo") or "").upper()
+                for v in (c.get("carriers") or {}).values()
+                if isinstance(v, dict) and v.get("colo")
+            }
+            if hit_colos & near:
+                raw += float(w.get("china_colo_bonus", 6.0))
+            elif hit_colos and hit_colos <= far:
+                raw -= float(w.get("china_colo_far_penalty", 6.0))
         jitter_pen = float(w.get("jitter_penalty", 0.6)) * min(1.0, float(c.get("jitter_ms") or 0) / 120.0)
         # 长尾惩罚：p95 相对中位数的恶化程度，比单纯看中位数更接近真实卡顿感
         p50 = float(c.get("connect_ms") or 0)
@@ -239,7 +272,7 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
     ))
     untested = sum(1 for c in candidates if c.get("speed_mbps") is None)
     log.info(f"scored {len(scored)}/{len(candidates)}（RTT 超门槛 {dropped_rtt}、"
-             f"速度不足 {dropped_speed}、未测速 {untested}）")
+             f"速度不足 {dropped_speed}、稳定性淘汰 {dropped_stability}、未测速 {untested}）")
     return scored
 
 

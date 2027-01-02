@@ -271,7 +271,7 @@ class TestSpeedMarking(unittest.IsolatedAsyncioTestCase):
         """L4 只测 top_n：未测者必须记 None（没测），而不是 0.0（测了测速为零）。"""
         orig = probe.speed_probe
 
-        async def fake_speed(ip, port, sni, timeout, ctx, ua, nbytes, streams=4):
+        async def fake_speed(ip, port, sni, timeout, ctx, ua, nbytes, streams=4, duration=5.0):
             return {"speed_mbps": 5.0, "bytes": 1, "streams": streams, "error": ""}
 
         probe.speed_probe = fake_speed

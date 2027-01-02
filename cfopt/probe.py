@@ -113,10 +113,19 @@ async def http_probe(
     return result
 
 
-async def _one_stream(ip: str, port: int, timeout: float, ctx: ssl.SSLContext, ua: str, nbytes: int) -> tuple[int, float]:
-    """单条流的下载量与耗时。"""
+async def _one_stream(ip: str, port: int, timeout: float, ctx: ssl.SSLContext, ua: str,
+                      nbytes: int, duration: float) -> tuple[int, float]:
+    """单条流：固定时长窗口内尽量多下，返回 (字节数, 实际窗口时长)。
+
+    按固定字节量测速在本项目链路（0.4Mbps 级）下必然超时截断——
+    CFST 用的是 -dt 时长窗口：10 秒内下多少算多少，速率 = 字节/窗口。
+
+    两个必须带的头：speed.cloudflare.com 对缺 Referer 的请求直接 403
+    （v2rayN #9071 同款坑）；UA 不能带 CFIP-Forge 字样，会被边缘拦。
+    """
     loop = asyncio.get_running_loop()
     t0 = loop.time()
+    deadline = t0 + max(1.0, duration)
     got = 0
     writer = None
     try:
@@ -127,15 +136,20 @@ async def _one_stream(ip: str, port: int, timeout: float, ctx: ssl.SSLContext, u
         )
         req = (
             f"GET /__down?bytes={int(nbytes)} HTTP/1.1\r\nHost: speed.cloudflare.com\r\n"
-            f"User-Agent: {ua}\r\nAccept: */*\r\nConnection: close\r\n\r\n"
+            f"User-Agent: {ua}\r\nAccept: */*\r\n"
+            f"Referer: https://speed.cloudflare.com/\r\n"
+            f"Connection: close\r\n\r\n"
         )
         writer.write(req.encode())
         await writer.drain()
         head = await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), timeout)
         if b" 200 " not in head.split(b"\r\n")[0]:
             return 0, loop.time() - t0
-        while got < nbytes:
-            chunk = await asyncio.wait_for(reader.read(65536), timeout)
+        while got < nbytes and loop.time() < deadline:
+            remain = deadline - loop.time()
+            if remain <= 0:
+                break
+            chunk = await asyncio.wait_for(reader.read(65536), min(timeout, remain + 0.5))
             if not chunk:
                 break
             got += len(chunk)
@@ -152,19 +166,20 @@ async def _one_stream(ip: str, port: int, timeout: float, ctx: ssl.SSLContext, u
 
 
 async def speed_probe(ip: str, port: int, sni: str, timeout: float, ctx: ssl.SSLContext,
-                      ua: str, nbytes: int, streams: int = 4) -> dict:
-    """L4：多流并发测「总吞吐」。
+                      ua: str, nbytes: int, streams: int = 4, duration: float = 5.0) -> dict:
+    """L4：多流并发、固定时长窗口测「总吞吐」。
 
     单流测出来的数字不代表实际体验：CF 对单连接有窗口/拥塞限制，
     下载、看视频、多任务同时跑时，决定体验的是多流并发能力。
-    所以这里并发开 N 条流，取总字节 / 墙钟时间，才是能反映真实带宽的数。
+    所以这里并发开 N 条流，在同一时长窗口内统计总字节，才是能反映真实带宽的数。
     """
     streams = max(1, int(streams))
     per = max(65536, nbytes // streams)
     results = await asyncio.gather(*[
-        _one_stream(ip, port, timeout, ctx, ua, per) for _ in range(streams)
+        _one_stream(ip, port, timeout, ctx, ua, per, duration) for _ in range(streams)
     ])
     total = sum(b for b, _ in results)
+    # 窗口时长取最长的一条流（窗口边界对齐的近似），避免单流早断把速率算高
     span = max((t for _, t in results), default=0.0)
     if span <= 0 or total <= 0:
         return {"speed_mbps": 0.0, "bytes": total, "streams": streams, "error": "empty"}
@@ -348,9 +363,12 @@ async def run_speed(candidates: list[dict], config: dict) -> list[dict]:
         return candidates
     top_n = int(speed_cfg.get("top_n") or 24)
     rounds = int(speed_cfg.get("rounds") or 2)
-    nbytes = int(speed_cfg.get("bytes") or 262144)
+    # nbytes 只作每流上限（窗口内下满即停），真正决定测速的是 duration
+    nbytes = int(speed_cfg.get("bytes") or 52428800)
+    duration = float(speed_cfg.get("duration_seconds") or 5.0)
     timeout = float(config["probe"]["timeout_seconds"]) * 4
-    ua = config["identity"]["user_agent"]
+    # 下载测速单独用浏览器 UA：speed.cloudflare.com 对非浏览器 UA/缺 Referer 直接 403
+    ua = config["identity"].get("speed_user_agent") or config["identity"]["user_agent"]
     ssl_ctx = make_ssl_context()
     sem = asyncio.Semaphore(max(4, int(config["probe"]["concurrency"]) // 4))
     log.step(f"L4 speed test for top {min(top_n, len(candidates))}")
@@ -367,6 +385,7 @@ async def run_speed(candidates: list[dict], config: dict) -> list[dict]:
                     cand["ip"], int(cand.get("port") or 443),
                     "speed.cloudflare.com", timeout, ssl_ctx, ua, nbytes,
                     streams=int((config["probe"].get("speed_test") or {}).get("streams", 4)),
+                    duration=duration,
                 )
                 if r["speed_mbps"] > 0:
                     speeds.append(r["speed_mbps"])
