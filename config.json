@@ -96,7 +96,7 @@
     ],
     "port_matrix_timeout": 2.0,
     "max_rtt_ms": 250,
-    "speed_min_mbps": 3.0
+    "speed_min_mbps": 1.5
   },
   "china_probe": {
     "enabled": true,
@@ -115,9 +115,9 @@
     "w_speed": 0.3,
     "w_history": 0.1,
     "jitter_penalty": 1.2,
-    "max_loss_rate": 0.34,
-    "max_jitter_ms": 200,
-    "max_p95_ratio": 2.2,
+    "max_loss_rate": 0.5,
+    "max_jitter_ms": 350.0,
+    "max_p95_ratio": 3.0,
     "near_colos": [
       "HKG",
       "NRT",

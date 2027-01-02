@@ -1,27 +1,27 @@
 {
-  "last_success_epoch": 1798900202,
-  "last_success_iso": "2027-01-02T14:30:02+0000",
-  "published": 122,
-  "ipv4": 122,
-  "ipv6": 0,
-  "china_verified": 12,
+  "last_success_epoch": 1798900646,
+  "last_success_iso": "2027-01-02T22:37:26+0800",
+  "published": 19,
+  "ipv4": 17,
+  "ipv6": 2,
+  "china_verified": 5,
   "china_buckets": {
-    "CM": 12,
-    "CU": 12,
-    "CT": 12
+    "CM": 5,
+    "CU": 5,
+    "CT": 5
   },
   "stats": {
-    "candidates_ipv4": 512,
-    "candidates_ipv6": 256,
+    "candidates_ipv4": 300,
+    "candidates_ipv6": 150,
     "endpoint_probe": {
       "enabled": true
     },
     "egress": {
       "ok": true,
-      "ip": "48.216.250.174",
-      "loc": "US",
-      "colo": "IAD",
-      "overseas": true
+      "ip": "2408:824c:2c14:4e0:85d4:fc5c:17d5:59c",
+      "loc": "CN",
+      "colo": "LAX",
+      "overseas": false
     },
     "sources": {
       "official": {
@@ -43,22 +43,22 @@
       "community": {
         "source": "community",
         "providers": {
-          "ipdb_bestcf": 10,
+          "ipdb_bestcf": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
           "ipdb_bestproxy": 10,
           "cmliu_pool": 4,
           "bestcfip_v4": 107,
           "bestcfip_v6": 41,
-          "ipdb_bestcfv6": 10,
+          "ipdb_bestcfv6": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
           "cmliu_ipv6": "error: HTTP Error 404: Not Found",
           "wetest_v4": 15,
           "wetest_v6": 15,
-          "cfnew_catalog": 129
+          "cfnew_catalog": "error: The read operation timed out"
         }
       }
     },
-    "survived_l1_l4": 172,
-    "china_verified": 12,
-    "published": 122,
-    "duration_seconds": 133.5
+    "survived_l1_l4": 92,
+    "china_verified": 5,
+    "published": 19,
+    "duration_seconds": 1133.3
   }
 }
