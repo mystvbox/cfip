@@ -80,7 +80,7 @@
     "tls_sni": "www.cloudflare.com",
     "speed_test": {
       "enabled": true,
-      "rounds": 2,
+      "rounds": 3,
       "bytes": 52428800,
       "duration_seconds": 5,
       "top_n": 96,
