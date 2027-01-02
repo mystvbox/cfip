@@ -13,9 +13,9 @@
       8443
     ],
     "endpoint_probe": {
-      "enabled": false,
+      "enabled": true,
       "note": "填你自己的 Worker/反代域名后改为 true。L3 会把连接 DNS-Pin 到候选 IP，响应体必须等于 expect_body 才算真可用",
-      "host": "",
+      "host": "m.mcfs.kdns.fr",
       "expect_body": "hello"
     },
     "preferred_colos": [],
