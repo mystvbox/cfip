@@ -62,7 +62,7 @@
   },
   "sampling": {
     "max_candidates_v4": 512,
-    "max_candidates_v6": 128,
+    "max_candidates_v6": 256,
     "per_official_range": 24,
     "per_bgp_prefix": 1,
     "history_neighborhood_size": 256,
@@ -101,9 +101,10 @@
     "provider": "globalping",
     "token_env": "GLOBALPING_TOKEN",
     "budget": 48,
-    "probes_per_ip": 12,
+    "probes_per_ip": 20,
     "wait_seconds": 45,
     "concurrency": 5,
+    "retries": 2,
     "target_selection": "top_diverse"
   },
   "score": {

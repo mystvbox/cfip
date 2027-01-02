@@ -33,12 +33,15 @@ API = "https://api.globalping.io/v1"
 # 常见中国大陆运营商 ASN（命中不了就退回 network 名关键字）
 CARRIER_ASN = {
     "CM": {56040, 56041, 56042, 56044, 56046, 56047, 56048, 24400, 132525, 9808, 17816},
-    "CU": {4808, 4837, 9929, 17621, 17622, 17816, 4809},
+    # 联通系 ASN 补全：4837 是联通骨干（169 网），4808/4809/4811/4815/4847 是各地联通，
+    # 17621~17623 是联通宽带接入，9929 是 CNCN（联通集团）。早先只列了少数几个，
+    # 导致探针明明返回了联通结果却被当成「非运营商」丢弃，cu.txt 恒空。
+    "CU": {4808, 4809, 4811, 4812, 4815, 4816, 4837, 4847, 9929, 17621, 17622, 17623, 17816, 24547},
     "CT": {4134, 4809, 4812, 4816, 23724, 58466, 58541, 58542, 58543, 134238},
 }
 CARRIER_KEYWORDS = {
     "CM": ("china mobile", "cmcc", "chinamobile", "mobile"),
-    "CU": ("china unicom", "unicom", "cucc", "chinaunicom"),
+    "CU": ("china unicom", "unicom", "cucc", "chinaunicom", "china 169", "cnnic", "china169"),
     "CT": ("china telecom", "telecom", "chinanet", "ctcc"),
 }
 
@@ -151,21 +154,31 @@ def measure_one(ip: str, config: dict) -> dict:
     token = os.environ.get(str(cfg.get("token_env") or "GLOBALPING_TOKEN"), "").strip()
     probes = int(cfg.get("probes_per_ip") or 4)
     wait_s = float(cfg.get("wait_seconds") or 45)
-    try:
-        mid = create_measurement(ip, probes, token)
-        if not mid:
-            return {"ok": False, "reason": "create_failed"}
-        payload = wait_measurement(mid, token, wait_s)
-        if payload is None:
-            return {"ok": False, "reason": "timeout"}
-        carriers = parse_results(payload)
-        if not carriers:
-            return {"ok": False, "reason": "no_cn_probe"}
-        return {"ok": True, "carriers": carriers}
-    except urllib.error.HTTPError as exc:
-        return {"ok": False, "reason": f"http_{exc.code}"}
-    except Exception as exc:
-        return {"ok": False, "reason": f"{type(exc).__name__}"}
+    retries = int(cfg.get("retries") or 2)
+    for attempt in range(retries + 1):
+        try:
+            mid = create_measurement(ip, probes, token)
+            if not mid:
+                return {"ok": False, "reason": "create_failed"}
+            payload = wait_measurement(mid, token, wait_s)
+            if payload is None:
+                return {"ok": False, "reason": "timeout"}
+            carriers = parse_results(payload)
+            if not carriers:
+                return {"ok": False, "reason": "no_cn_probe"}
+            return {"ok": True, "carriers": carriers}
+        except urllib.error.HTTPError as exc:
+            # 429 是匿名额度的常态：退避重试，别一轮全放弃
+            if exc.code == 429 and attempt < retries:
+                time.sleep(3.0 * (attempt + 1))
+                continue
+            return {"ok": False, "reason": f"http_{exc.code}"}
+        except Exception as exc:
+            if attempt < retries:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            return {"ok": False, "reason": f"{type(exc).__name__}"}
+    return {"ok": False, "reason": "retries_exhausted"}
 
 
 def pick_targets(candidates: list[dict], budget: int, mode: str = "diverse") -> list[dict]:

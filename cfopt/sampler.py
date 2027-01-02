@@ -265,13 +265,36 @@ def build(config: dict, raw: dict, limit: int | None = None) -> dict:
 
     # 社区种子优先：v6 官方段内只有极少数低位地址有服务（::1 / ::1001 / ::1111），
     # 均匀随机抽 /32 几乎必然落空；种子是各家实测过的可用地址，必须先入池。
+    seed_v6: list[str] = []
     for seed in raw["seeds"]:
         ip = seed["ip"]
         try:
             if ipaddress.ip_address(ip).version == 6:
+                seed_v6.append(ip)
                 add6(ip, f"community:{seed.get('source', 'unknown')}", "seed")
         except ValueError:
             continue
+
+    # 种子 /48 扩样：每个种子所在的 /48 是 Cloudflare 某个 POP 的实际服务子网，
+    # 在子网内再抽低位地址，命中率远高于官方 /32 随机抽。
+    seed_nets: dict[ipaddress.IPv6Network, int] = {}
+    for ip in seed_v6:
+        net = ipaddress.ip_network(ip + "/48", strict=False)
+        seed_nets[net] = seed_nets.get(net, 0) + 1
+    remaining = v6_budget - len(v6_cands)
+    if seed_nets and remaining > 0:
+        per_net = max(8, remaining // max(1, len(seed_nets)))
+        for net in seed_nets:
+            base = int(net.network_address)
+            added = 0
+            for _ in range(per_net * 3):  # 3 倍超采，去重后入池
+                if added >= per_net or len(v6_cands) >= v6_budget:
+                    break
+                off = rng.randrange(1, 1 << 48)
+                cand = str(ipaddress.IPv6Address(base + off))
+                if cand not in v6_cands:
+                    add6(cand, "seed_subnet_expansion", f"/48 {net}")
+                    added += 1
 
     hist_v6 = [ip for ip, meta in history_ips.items() if meta.get("family") == 6]
     for ip in hist_v6[:32]:
