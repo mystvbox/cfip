@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import ipaddress
 import random
+import time
 from typing import Iterable
 
 from . import log
@@ -111,7 +112,12 @@ def segment_scan_candidates(history_ips: dict, config: dict, rng: random.Random)
 def build(config: dict, raw: dict, limit: int | None = None) -> dict:
     """返回 {"v4": [cand...], "v6": [cand...]}，每个 cand 带来源证据。"""
     sampling = config["sampling"]
-    rng = random.Random(config.get("seed", 20260101))
+    # 采样种子必须随时间变：固定 seed 会让每一轮抽到几乎相同的候选集
+    # （历史邻域、官方段、段扫穿的 shuffle 全确定），榜单永远不变。
+    # CFIP_SEED 显式设置时才用固定值（复现调试用）。
+    import os as _os
+    seed_val = _os.environ.get("CFIP_SEED") or config.get("seed") or int(time.time())
+    rng = random.Random(int(seed_val))
     official_v4 = [ipaddress.ip_network(n) for n in raw["official_v4"]]
     official_v6 = [ipaddress.ip_network(n) for n in raw["official_v6"]]
     bgp_v4 = [ipaddress.ip_network(n) for n in raw["bgp_v4"]]
@@ -222,11 +228,13 @@ def build(config: dict, raw: dict, limit: int | None = None) -> dict:
             groups["other"].append(c)
 
     quota = {
-        "history": int(budget_v4 * 0.30),
-        "segment": int(budget_v4 * 0.30),
-        "official": int(budget_v4 * 0.20),
-        "bgp": int(budget_v4 * 0.10),
-        "other": max(4, int(budget_v4 * 0.05)),
+        # 60% 预算押在历史/段扫穿 = 每一轮都在复读同一批地址，榜单纹丝不动。
+        # 改成探索为主：官方段 + BGP + 社区种子占 65%，历史邻域只做锚点。
+        "history": int(budget_v4 * 0.20),
+        "segment": int(budget_v4 * 0.15),
+        "official": int(budget_v4 * 0.30),
+        "bgp": int(budget_v4 * 0.15),
+        "other": max(4, int(budget_v4 * 0.20)),
     }
     picked: list[dict] = []
     taken: set[str] = set()
