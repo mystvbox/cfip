@@ -219,6 +219,9 @@ def pick_targets(candidates: list[dict], budget: int, mode: str = "diverse") -> 
         ranked = sorted(
             candidates,
             key=lambda c: (
+                # 本地已测速优先：三网验证只给「本地已证明能跑」的地址，
+                # 避免预算花在本地没测过速度、用户端大概率零吞吐的地址上
+                0 if c.get("speed_mbps") is not None else 1,
                 -float(c.get("score") or 0),
                 -float(c.get("success_rate") or 0),
                 float(c.get("connect_ms") or 9999),
@@ -279,6 +282,22 @@ def probe_china(candidates: list[dict], config: dict) -> list[dict]:
                 log.info(f"  [{idx}/{len(targets)}] {ip} -> {brief}")
             else:
                 log.info(f"  [{idx}/{len(targets)}] {ip} -> {r.get('reason')}")
+
+    # 第二轮：429/超时失败的地址再补测一次。预算 128 时失败是常态
+    # （匿名额度尤其如此），一轮全放弃等于白白浪费候选。
+    failed = [ip for ip, r in results.items() if not r.get("ok")]
+    if failed:
+        log.info(f"retry pass: {len(failed)} failed ips")
+        with ThreadPoolExecutor(max_workers=int(cfg.get("concurrency") or 4)) as pool:
+            futures2 = {pool.submit(measure_one, ip, config): ip for ip in failed}
+            for fut in as_completed(futures2):
+                ip = futures2[fut]
+                try:
+                    r2 = fut.result()
+                except Exception as exc:
+                    r2 = {"ok": False, "reason": str(exc)}
+                if r2.get("ok"):
+                    results[ip] = r2
 
     out: list[dict] = []
     for cand in candidates:

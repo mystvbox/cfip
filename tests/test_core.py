@@ -256,13 +256,17 @@ class TestScore(unittest.TestCase):
 
     def test_carrier_buckets(self):
         scored = [
-            {"ip": "1.1.1.1", "carrier_qualified": ["CM", "CU"],
+            {"ip": "1.1.1.1", "carrier_qualified": ["CM", "CU"], "speed_mbps": 10.0,
              "carriers": {"CM": {"rtt_ms": 50}, "CU": {"rtt_ms": 30}}},
-            {"ip": "2.2.2.2", "carrier_qualified": ["CT"], "carriers": {"CT": {"rtt_ms": 20}}},
+            {"ip": "2.2.2.2", "carrier_qualified": ["CT"], "speed_mbps": 8.0,
+             "carriers": {"CT": {"rtt_ms": 20}}},
+            # 本地未测速：即使有三网证据也不进运营商档
+            {"ip": "3.3.3.3", "carrier_qualified": ["CU"], "speed_mbps": None,
+             "carriers": {"CU": {"rtt_ms": 10}}},
         ]
         buckets = score.carrier_buckets(scored)
         self.assertEqual(len(buckets["CM"]), 1)
-        self.assertEqual(len(buckets["CU"]), 1)
+        self.assertEqual(len(buckets["CU"]), 1)  # 未测速的 3.3.3.3 被挡
         self.assertEqual(len(buckets["CT"]), 1)
 
 

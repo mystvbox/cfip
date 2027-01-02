@@ -177,13 +177,10 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
         if speed_min and c.get("speed_mbps") is not None and float(c["speed_mbps"]) < speed_min:
             dropped_speed += 1
             continue
-        # 延迟主口径：有大陆探针证据时用 china_rtt（用户真实路径），
-        # 本地 RTT 只在没证据时兜底。本地出口（联通 IPv6→LAX）所有地址
-        # 都是 350~500ms，用它排序等于在噪声里挑——这是榜单质量差的头号根因。
-        if c.get("china_verified") and c.get("china_rtt_ms"):
-            lat = latency_norm(float(c["china_rtt_ms"]))
-        else:
-            lat = latency_norm(c.get("connect_ms"))
+        # 延迟主口径永远是本地实测：本项目终极目标是「这台联通机器上能用」，
+        # Globalping 探针不在用户线路上（实测 CU-185ms-SEA 在用户客户端是
+        # 291~1627ms、零吞吐）。china_rtt 只在下面做小额加减分，不许覆盖本地。
+        lat = latency_norm(c.get("connect_ms"))
         spd = speed_norm(c.get("speed_mbps")) if c.get("speed_mbps") is not None else None
         hist = history_factor(c["ip"], history)
         base_sum = (
@@ -302,9 +299,15 @@ def bucketize(scored: list[dict]) -> dict:
 
 
 def carrier_buckets(scored: list[dict]) -> dict:
-    """按运营商分档（只有拿到大陆探针证据的地址才进档）。"""
+    """按运营商分档：必须同时有大陆探针证据 **和** 本地实测速度。
+
+    只凭 Globalping 证据进档的地址，用户客户端实测曾出现 1627ms / 零吞吐
+    （探针不在用户线路上）。本地没测过速度的地址进不了运营商档。
+    """
     out: dict[str, list[dict]] = {"CM": [], "CU": [], "CT": []}
     for item in scored:
+        if item.get("speed_mbps") is None:
+            continue
         for carrier in item.get("carrier_qualified") or []:
             if carrier in out:
                 out[carrier].append(item)

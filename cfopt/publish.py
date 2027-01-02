@@ -436,6 +436,14 @@ def publish(
     # 保留 .gitkeep，避免空目录在 git 里消失
     open(os.path.join(tmp_dir, ".gitkeep"), "w", encoding="utf-8").close()
 
+    # 防清空保护：本轮没有 IPv6 存活时（海外 runner 无 v6 出口），
+    # 保留上一轮的 ipv6/* 文件，不要把已验证的 v6 订阅写成空文件。
+    if not any(":" in x["ip"] for x in scored):
+        old_v6 = os.path.join(public_dir, "ipv6")
+        if os.path.isdir(old_v6) and os.listdir(old_v6):
+            log.warn("本轮 IPv6 存活为 0，保留上一轮 ipv6/* 文件")
+            shutil.copytree(old_v6, os.path.join(tmp_dir, "ipv6"), dirs_exist_ok=True)
+
     if os.path.exists(public_dir):
         shutil.rmtree(public_dir)
     shutil.move(tmp_dir, public_dir)
