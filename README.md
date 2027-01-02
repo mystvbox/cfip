@@ -12,6 +12,7 @@ Cloudflare 优选 IP 流水线：**多源采集 → 分层采样 → 五层漏�
 
 | 链接 | 内容 |
 |---|---|
+| [IPv4+IPv6 合订 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/dual/all.txt) | IPv4 在前、IPv6 在后，双栈客户端整份订阅即可 |
 | [IPv4 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/all.txt) | 全部合格 IPv4，按总分排序 |
 | [IPv6 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/ipv6/all.txt) | 全部合格 IPv6（格式 `[v6]:端口#colo:端口`） |
 | [移动 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/cm.txt) | 拿到大陆移动探针证据的全部地址 |

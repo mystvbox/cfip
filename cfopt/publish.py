@@ -116,6 +116,7 @@ def build_index(
     rows.append(("移动+联通双通 · 全量", f"{base}/china/cm-cu.txt", len(dual)))
     rows.append(("任一运营商合格 · 全量", f"{base}/china/all.txt", len(china_all)))
     v6_items = [x for x in scored if ":" in x["ip"]]
+    rows.append(("IPv4+IPv6 合订 · 全量", f"{base}/dual/all.txt", len(scored)))
     rows.append(("IPv6 · 全量", f"{base}/ipv6/all.txt", len(v6_items)))
 
     def _row(label: str, url: str, count: int) -> str:
@@ -209,6 +210,20 @@ def build_tree(
         path = os.path.join(root, family, "all.txt")
         _write_list(path, items, _main_tag)
         made.append(path)
+
+    # ---------- IPv4+IPv6 合订 ----------
+    # 客户端多数是双栈（Happy Eyeballs），合订一份让客户端自己挑能通的。
+    # 排序：v4 在前（命中率更高），v6 在后，整份仍按总分排。
+    dual = sorted(scored, key=lambda x: (0 if ":" not in x["ip"] else 1, -x["score"]))
+    dual_dir = os.path.join(root, "dual")
+    os.makedirs(dual_dir, exist_ok=True)
+    for n in tops:
+        path = os.path.join(dual_dir, f"top{n}.txt")
+        _write_list(path, dual[:n], _main_tag)
+        made.append(path)
+    path = os.path.join(dual_dir, "all.txt")
+    _write_list(path, dual, _main_tag)
+    made.append(path)
 
     for colo, items in buckets.items():
         path = os.path.join(root, "colo", f"{colo}.txt")

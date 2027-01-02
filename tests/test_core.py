@@ -394,10 +394,11 @@ class TestPublish(unittest.TestCase):
             self.assertIn("https://example.com/public/china/cm-cu.txt", html)
             self.assertIn("https://example.com/public/china/all.txt", html)
             self.assertIn("暂无合格地址", html, "双通本轮无人合格应明确标注")
-            # 只出全量档：6 条链接（移动/联通/电信/双通/任一/IPv6），每条带复制键
-            self.assertEqual(html.count('class="copy"'), 6)
+            # 只出全量档：7 条链接（移动/联通/电信/双通/任一/合订/IPv6），每条带复制键
+            self.assertEqual(html.count('class="copy"'), 7)
             self.assertNotIn("/ip/top", html)
             self.assertNotIn("top10", html)
+            self.assertIn("https://example.com/public/dual/all.txt", html)
             self.assertIn("https://example.com/public/ipv6/all.txt", html)
             self.assertIn("copyLink", html)
 

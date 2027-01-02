@@ -40,6 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=0, help="IPv4 候选上限（调试用）")
     parser.add_argument("--dry-run", action="store_true", help="只采集+采样")
     parser.add_argument("--no-china", action="store_true", help="跳过三网探测")
+    parser.add_argument("--no-v6", action="store_true", help="跳过 IPv6 探测（本地出口对 CF v6 不通时省时）")
     parser.add_argument("--state-dir", default=os.path.join(here, "state"))
     parser.add_argument("--public-dir", default=os.path.join(here, "public"))
     args = parser.parse_args(argv)

@@ -32,8 +32,10 @@ CFNEW_CATALOG = (
     "https://raw.githubusercontent.com/byJoey/cfnew-panel/preferred-data/preferred-catalog.json"
 )
 CMLIU_POOL = "https://raw.githubusercontent.com/cmliu/WorkerVless2sub/main/addressesapi.txt"
-BESTCFIP_V4 = "https://raw.githubusercontent.com/joname1/BestCFip/main/BestCFip.txt"
+BESTCFIP_V4 = "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv4.txt"
 BESTCFIP_V6 = "https://raw.githubusercontent.com/joname1/BestCFip/main/ipv6.txt"
+IPDB_V6 = "https://ipdb.api.030101.xyz/?type=bestcfv6"
+CMLIU_IPV6 = "https://addressesapi.090227.xyz/cmcc-ipv6"
 
 # Anycast / CDN 之外不该出现的保留段
 _RESERVED_V4 = (
@@ -199,6 +201,8 @@ def fetch_community_seeds(ua: str) -> tuple[list[dict], dict]:
         ("cmliu_pool", CMLIU_POOL),
         ("bestcfip_v4", BESTCFIP_V4),
         ("bestcfip_v6", BESTCFIP_V6),
+        ("ipdb_bestcfv6", IPDB_V6),
+        ("cmliu_ipv6", CMLIU_IPV6),
     ]
     # 并发拉取：这 8 个源里只要有一个慢，串行就会把整轮拖到 4 分钟以上
     # （实测串行 235 秒，几乎全耗在超时等待上）。并发 + 10 秒超时是唯一合理的做法。
@@ -206,12 +210,20 @@ def fetch_community_seeds(ua: str) -> tuple[list[dict], dict]:
         try:
             body = http_get(url, ua, timeout=10)
             if name.startswith("wetest"):
-                # wetest 是 HTML 表格，用纯文本解析器读不出来，直接抓 CF 段内的 IP
-                items = [
-                    {"ip": ip, "port": 443, "remark": "", "source": name}
-                    for ip in re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", body)
-                    if is_public_v4(ip)
-                ]
+                # wetest 是 HTML 表格，用纯文本解析器读不出来，直接抓页面里的 IP
+                # （v4 用点分正则，v6 用冒号正则——早先只写了 v4 导致 wetest_v6 恒为 0）
+                if name == "wetest_v6":
+                    items = [
+                        {"ip": ip, "port": 443, "remark": "", "source": name}
+                        for ip in re.findall(r"\b[0-9a-fA-F]{0,4}(?::[0-9a-fA-F]{0,4}){2,7}\b", body)
+                        if ":" in ip and is_public_v6(ip)
+                    ]
+                else:
+                    items = [
+                        {"ip": ip, "port": 443, "remark": "", "source": name}
+                        for ip in re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", body)
+                        if is_public_v4(ip)
+                    ]
                 return name, items, ""
             items = parse_plain_hosts(body)
             for it in items:
