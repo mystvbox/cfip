@@ -1,27 +1,27 @@
 {
-  "last_success_epoch": 1798899123,
-  "last_success_iso": "2027-01-02T22:12:03+0800",
-  "published": 9,
-  "ipv4": 9,
+  "last_success_epoch": 1798900202,
+  "last_success_iso": "2027-01-02T14:30:02+0000",
+  "published": 122,
+  "ipv4": 122,
   "ipv6": 0,
-  "china_verified": 6,
+  "china_verified": 12,
   "china_buckets": {
-    "CM": 6,
-    "CU": 6,
-    "CT": 6
+    "CM": 12,
+    "CU": 12,
+    "CT": 12
   },
   "stats": {
-    "candidates_ipv4": 300,
-    "candidates_ipv6": 150,
+    "candidates_ipv4": 512,
+    "candidates_ipv6": 256,
     "endpoint_probe": {
       "enabled": true
     },
     "egress": {
       "ok": true,
-      "ip": "2408:824c:2c14:4e0:85d4:fc5c:17d5:59c",
-      "loc": "CN",
-      "colo": "LAX",
-      "overseas": false
+      "ip": "48.216.250.174",
+      "loc": "US",
+      "colo": "IAD",
+      "overseas": true
     },
     "sources": {
       "official": {
@@ -43,22 +43,22 @@
       "community": {
         "source": "community",
         "providers": {
-          "ipdb_bestcf": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
-          "ipdb_bestproxy": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
+          "ipdb_bestcf": 10,
+          "ipdb_bestproxy": 10,
           "cmliu_pool": 4,
-          "bestcfip_v4": "error: The read operation timed out",
-          "bestcfip_v6": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
+          "bestcfip_v4": 107,
+          "bestcfip_v6": 41,
           "ipdb_bestcfv6": 10,
-          "cmliu_ipv6": 6,
+          "cmliu_ipv6": "error: HTTP Error 404: Not Found",
           "wetest_v4": 15,
           "wetest_v6": 15,
           "cfnew_catalog": 129
         }
       }
     },
-    "survived_l1_l4": 99,
-    "china_verified": 6,
-    "published": 9,
-    "duration_seconds": 1042.4
+    "survived_l1_l4": 172,
+    "china_verified": 12,
+    "published": 122,
+    "duration_seconds": 133.5
   }
 }
