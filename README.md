@@ -8,43 +8,22 @@ Cloudflare 优选 IP 流水线：**多源采集 → 分层采样 → 五层漏�
 
 ## 订阅链接
 
-全部地址来自最近一次扫描的结果，格式为 `IP:端口#边缘节点:端口`，可直接填入 edgetunnel / WorkerVless2sub / cfnew 等客户端。
-
-### 主订阅（按总分排序）
+只出全量档：每个 `all` 文件都已按排名从高到低排序，直接整份订阅即可，不用再挑 topN。
 
 | 链接 | 内容 |
 |---|---|
-| [top10](https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top10.txt) | 前 10 |
-| [top20](https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top20.txt) | 前 20 |
-| [top50](https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top50.txt) | 前 50 |
-| [top100](https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top100.txt) | 前 100 |
-| [top200](https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top200.txt) | 前 200 |
-| [all](https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/all.txt) | 全部合格地址 |
-
-### 通用格式
-
-| 链接 | 用途 |
-|---|---|
-| [base64.txt](https://raw.githubusercontent.com/mystvbox/cfip/main/public/base64.txt) | base64 订阅体，任意客户端直接粘贴 |
+| [IPv4 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/all.txt) | 全部合格 IPv4，按总分排序 |
+| [IPv6 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/ipv6/all.txt) | 全部合格 IPv6（格式 `[v6]:端口#colo:端口`） |
+| [移动 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/cm.txt) | 拿到大陆移动探针证据的全部地址 |
+| [联通 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/cu.txt) | 拿到大陆联通探针证据的全部地址 |
+| [电信 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/ct.txt) | 拿到大陆电信探针证据的全部地址 |
+| [移动+联通双通 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/cm-cu.txt) | 移动与联通均有证据的全部地址 |
+| [三网任一合格 全量](https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/all.txt) | 三网任一有证据的全部地址 |
+| [base64 订阅体](https://raw.githubusercontent.com/mystvbox/cfip/main/public/base64.txt) | 全部合格地址的 base64 编码 |
 | [speedtest.csv](https://raw.githubusercontent.com/mystvbox/cfip/main/public/speedtest.csv) | CFST 兼容 CSV（WorkerVless2sub 的 ADDCSV 可直接读） |
 | [data.json](https://raw.githubusercontent.com/mystvbox/cfip/main/public/data.json) | 结构化数据：分数 / RTT / P95 / 丢包 / 端口 / 三网证据 |
 
-### 按端口分档（443 被 QoS 时换端口）
-
-`public/port/` 下每个文件对应一个端口：`443`、`2053`、`2083`、`2087`、`2096`、`8443`。
-
-### 按边缘节点分档
-
-`public/colo/` 下每个文件对应一个 POP（每个 POP 前 3 个），例如 `LAX.txt`、`SJC.txt`。
-
-### 段级分档
-
-`public/segment/top{10,20,50,100,200}.txt`：每个 /24 只取代表，整段路由健康的地址优先。
-
-### 大陆三网分档
-
-`public/china/` 下按运营商分档：`cm`（移动）、`cu`（联通）、`ct`（电信）、`cm-cu`（移动+联通双通）、`all`（任一合格），各有 `*-top10` / `*-top20` 子档。
-**只有拿到大陆真实探针（Globalping）证据的地址才会进档**，因此该目录只在配置了 `GLOBALPING_TOKEN` 的 Actions 扫描后有内容；本地 `--no-china` 扫描会把它写成空文件（地址仍可访问）。
+格式为 `IP:端口#边缘节点:端口`，可直接填入 edgetunnel / WorkerVless2sub / cfnew 等客户端。三网档只有拿到大陆真实探针（Globalping）证据的地址才会进档。
 
 ---
 

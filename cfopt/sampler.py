@@ -263,13 +263,8 @@ def build(config: dict, raw: dict, limit: int | None = None) -> dict:
         if ip not in v6_cands and len(v6_cands) < v6_budget:
             v6_cands[ip] = {"ip": ip, "port": 443, "source": source, "reason": reason, "remark": ""}
 
-    hist_v6 = [ip for ip, meta in history_ips.items() if meta.get("family") == 6]
-    for ip in hist_v6[:32]:
-        for neighbor in _neighborhood(ip, rng, 4):
-            add6(neighbor, "history_neighborhood", f"near {ip}")
-    for net in official_v6:
-        for ip in _sample_inside(net, max(2, v6_budget // max(1, len(official_v6))), rng):
-            add6(ip, "official_ranges", str(net))
+    # 社区种子优先：v6 官方段内只有极少数低位地址有服务（::1 / ::1001 / ::1111），
+    # 均匀随机抽 /32 几乎必然落空；种子是各家实测过的可用地址，必须先入池。
     for seed in raw["seeds"]:
         ip = seed["ip"]
         try:
@@ -277,6 +272,36 @@ def build(config: dict, raw: dict, limit: int | None = None) -> dict:
                 add6(ip, f"community:{seed.get('source', 'unknown')}", "seed")
         except ValueError:
             continue
+
+    hist_v6 = [ip for ip, meta in history_ips.items() if meta.get("family") == 6]
+    for ip in hist_v6[:32]:
+        for neighbor in _neighborhood(ip, rng, 4):
+            add6(neighbor, "history_neighborhood", f"near {ip}")
+
+    def _sample_v6_low(net, count: int) -> list[str]:
+        """v6 只在低位地址应答：先取已知模式（::1 / ::1001 / ::1111…），再在前 65536 个地址内抽。"""
+        offsets: list[int] = [1, 0x1001, 0x1111, 0x2222, 0x1000, 0x2000, 0x3000, 0x4000, 2, 3]
+        seen = set(offsets)
+        while len(offsets) < count:
+            off = rng.randrange(1, 65536)
+            if off not in seen:
+                seen.add(off)
+                offsets.append(off)
+        return [str(net.network_address + off) for off in offsets[:count] if off < net.num_addresses - 1]
+
+    # 官方 v6 前缀按可达性排序：2400:3200::/32 在国内出口实测可达，
+    # 2606:4700::/32 经常被出口黑洞（连接超时）。先采可达段，不够再补。
+    def _v6_pref(net) -> int:
+        s = str(net)
+        if s.startswith("2400:3200"): return 0
+        if s.startswith("2606:4700"): return 2
+        return 1
+    for net in sorted(official_v6, key=_v6_pref):
+        per = max(2, v6_budget // max(1, len(official_v6)))
+        if _v6_pref(net) == 0:
+            per = max(per, v6_budget // 2)  # 可达段吃掉一半以上预算
+        for ip in _sample_v6_low(net, per):
+            add6(ip, "official_ranges", str(net))
 
     v6_list = list(v6_cands.values())
     rng.shuffle(v6_list)

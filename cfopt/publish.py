@@ -109,17 +109,14 @@ def build_index(
     china_tops = [int(n) for n in (config["score"].get("china_publish_top") or [10, 20])]
 
     rows: list[tuple[str, str, int]] = []  # (label, url, count)
+    # 只出全量档：all 文件本身已按排名排序，topN 只是截断，不再单列
     for carrier, cn in (("CM", "移动"), ("CU", "联通"), ("CT", "电信")):
-        items = sorted(carriers.get(carrier) or [], key=lambda x, c=carrier: _carrier_rtt(x, c))
-        rows.append((f"{cn} · 全量", f"{base}/china/{carrier.lower()}.txt", len(items)))
-        for n in china_tops:
-            rows.append((f"{cn} · 前 {n}", f"{base}/china/{carrier.lower()}-top{n}.txt",
-                         min(n, len(items))))
+        rows.append((f"{cn} · 全量", f"{base}/china/{carrier.lower()}.txt",
+                     len(carriers.get(carrier) or [])))
     rows.append(("移动+联通双通 · 全量", f"{base}/china/cm-cu.txt", len(dual)))
-    for n in china_tops:
-        rows.append((f"移动+联通双通 · 前 {n}", f"{base}/china/cm-cu-top{n}.txt",
-                     min(n, len(dual))))
     rows.append(("任一运营商合格 · 全量", f"{base}/china/all.txt", len(china_all)))
+    v6_items = [x for x in scored if ":" in x["ip"]]
+    rows.append(("IPv6 · 全量", f"{base}/ipv6/all.txt", len(v6_items)))
 
     def _row(label: str, url: str, count: int) -> str:
         badge = f'<span class="count">{count} 条</span>' if count else \
@@ -203,10 +200,9 @@ def build_tree(
     v4, v6 = _split_family(scored)
 
     for family, items in (("ip", v4), ("ipv6", v6)):
-        if not items:
-            continue
+        # 族档位恒定存在（同 china 的约束）：某族本轮无合格地址也写空文件，
+        # 否则订阅地址会 404。文件名固定，内容不足就少几行。
         for n in tops:
-            # 文件名固定，内容不足就少几行 —— 订阅地址必须永远可访问
             path = os.path.join(root, family, f"top{n}.txt")
             _write_list(path, items[:n], _main_tag)
             made.append(path)

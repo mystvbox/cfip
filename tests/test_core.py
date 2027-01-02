@@ -373,6 +373,8 @@ class TestPublish(unittest.TestCase):
              "carrier_qualified": ["CM", "CT"], "carriers": {"CM": {"rtt_ms": 40}, "CT": {"rtt_ms": 60}}},
             {"ip": "104.16.0.2", "port": 443, "colo": "HKG", "score": 80,
              "carrier_qualified": ["CU"], "carriers": {"CU": {"rtt_ms": 30}}},
+            {"ip": "2606:4700:4700::1111", "port": 443, "colo": "HKG", "score": 85,
+             "carrier_qualified": [], "carriers": {}},
             {"ip": "104.16.0.3", "port": 443, "colo": "HKG", "score": 70,
              "carrier_qualified": [], "carriers": {}},
         ]
@@ -392,9 +394,11 @@ class TestPublish(unittest.TestCase):
             self.assertIn("https://example.com/public/china/cm-cu.txt", html)
             self.assertIn("https://example.com/public/china/all.txt", html)
             self.assertIn("暂无合格地址", html, "双通本轮无人合格应明确标注")
-            # 每条链接都有复制键，且不出现主订阅 ip/top 链接
-            self.assertEqual(html.count('class="copy"'), 13)
+            # 只出全量档：6 条链接（移动/联通/电信/双通/任一/IPv6），每条带复制键
+            self.assertEqual(html.count('class="copy"'), 6)
             self.assertNotIn("/ip/top", html)
+            self.assertNotIn("top10", html)
+            self.assertIn("https://example.com/public/ipv6/all.txt", html)
             self.assertIn("copyLink", html)
 
     def test_csv_speed_is_mbs_not_mbps(self):
