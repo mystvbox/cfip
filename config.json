@@ -144,7 +144,7 @@
     "colo_drift_penalty": 5.0,
     "port_redundancy_bonus": 3.0,
     "untested_penalty": 4.0,
-    "segment_cap": 3
+    "segment_cap": 8
   },
   "publish": {
     "remark": "CFIP-Forge",

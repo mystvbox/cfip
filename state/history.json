@@ -116,20 +116,20 @@
       "speed_mbps": 4.137
     },
     "103.21.244.95": {
-      "seen_count": 5,
-      "last_seen": 1798874006.0105839,
-      "last_score": 61.81,
+      "seen_count": 6,
+      "last_seen": 1798880976.684927,
+      "last_score": 64.8,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 422.0,
-      "speed_mbps": 0.363,
-      "streak": 4,
+      "speed_mbps": null,
+      "streak": 5,
       "colos": {
-        "LAX": 4
+        "LAX": 5
       },
-      "port": 2087,
+      "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 1641.0,
+      "p95_ms": 531.0,
       "loss_rate": 0.0
     },
     "103.21.244.230": {
@@ -202,37 +202,37 @@
       }
     },
     "103.21.244.242": {
-      "seen_count": 23,
-      "last_seen": 1798880293.293327,
-      "last_score": 67.49,
+      "seen_count": 24,
+      "last_seen": 1798880976.684927,
+      "last_score": 67.48,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 406.0,
       "speed_mbps": null,
-      "streak": 10,
-      "port": 443,
+      "streak": 11,
+      "port": 2087,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 469.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 10
+        "LAX": 11
       }
     },
     "103.21.244.72": {
-      "seen_count": 13,
-      "last_seen": 1798880293.293327,
-      "last_score": 65.67,
+      "seen_count": 14,
+      "last_seen": 1798880976.684927,
+      "last_score": 68.47,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 406.0,
-      "speed_mbps": null,
-      "streak": 7,
+      "connect_ms": 360.0,
+      "speed_mbps": 10.542,
+      "streak": 8,
       "colos": {
-        "LAX": 7
+        "LAX": 8
       },
-      "port": 2096,
+      "port": 2087,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 469.0,
       "loss_rate": 0.0
     },
     "173.245.59.130": {
@@ -272,20 +272,20 @@
       "speed_mbps": 0.0
     },
     "103.21.244.3": {
-      "seen_count": 23,
-      "last_seen": 1798880293.293327,
-      "last_score": 65.99,
+      "seen_count": 24,
+      "last_seen": 1798880976.684927,
+      "last_score": 68.24,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 375.0,
+      "connect_ms": 406.0,
       "speed_mbps": null,
-      "streak": 9,
-      "port": 2053,
+      "streak": 10,
+      "port": 2087,
       "segment": "103.21.244.0/24",
-      "p95_ms": 485.0,
+      "p95_ms": 437.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 9
+        "LAX": 10
       }
     },
     "103.21.244.245": {
@@ -306,21 +306,21 @@
       }
     },
     "103.21.244.13": {
-      "seen_count": 24,
-      "last_seen": 1798880293.293327,
-      "last_score": 66.12,
+      "seen_count": 25,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.29,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 360.0,
-      "speed_mbps": 8.832,
-      "streak": 10,
-      "port": 2083,
+      "connect_ms": 406.0,
+      "speed_mbps": null,
+      "streak": 11,
+      "port": 2087,
       "segment": "103.21.244.0/24",
       "p95_ms": 422.0,
       "loss_rate": 0.0,
       "colos": {
         "SLC": 1,
-        "LAX": 10
+        "LAX": 11
       }
     },
     "103.21.244.184": {
@@ -341,20 +341,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.12": {
-      "seen_count": 25,
-      "last_seen": 1798880293.293327,
-      "last_score": 66.63,
+      "seen_count": 26,
+      "last_seen": 1798880976.684927,
+      "last_score": 64.09,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 438.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "streak": 11,
+      "streak": 12,
       "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 531.0,
+      "p95_ms": 563.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 11
+        "LAX": 12
       }
     },
     "173.245.59.232": {
@@ -427,21 +427,21 @@
       }
     },
     "103.21.244.32": {
-      "seen_count": 11,
-      "last_seen": 1798880293.293327,
-      "last_score": 62.69,
+      "seen_count": 12,
+      "last_seen": 1798880976.684927,
+      "last_score": 62.29,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
-      "speed_mbps": 9.453,
-      "streak": 5,
-      "port": 2083,
+      "speed_mbps": null,
+      "streak": 6,
+      "port": 443,
       "segment": "103.21.244.0/24",
       "p95_ms": 531.0,
       "loss_rate": 0.0,
       "colos": {
         "SLC": 1,
-        "LAX": 5
+        "LAX": 6
       }
     },
     "103.21.244.99": {
@@ -476,20 +476,20 @@
       "loss_rate": 0.167
     },
     "103.21.244.68": {
-      "seen_count": 12,
-      "last_seen": 1798867118.368105,
-      "last_score": 71.31,
+      "seen_count": 13,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.33,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 391.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "streak": 4,
-      "port": 443,
+      "streak": 5,
+      "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 469.0,
+      "p95_ms": 500.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 4
+        "LAX": 5
       }
     },
     "103.21.244.211": {
@@ -510,20 +510,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.2": {
-      "seen_count": 20,
-      "last_seen": 1798880293.293327,
-      "last_score": 65.71,
+      "seen_count": 21,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.72,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 390.0,
-      "speed_mbps": null,
-      "streak": 7,
-      "port": 8443,
+      "connect_ms": 360.0,
+      "speed_mbps": 9.012,
+      "streak": 8,
+      "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 515.0,
+      "p95_ms": 485.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 7
+        "LAX": 8
       }
     },
     "103.21.244.226": {
@@ -561,20 +561,20 @@
       }
     },
     "103.21.244.27": {
-      "seen_count": 18,
-      "last_seen": 1798869500.064523,
-      "last_score": 66.26,
+      "seen_count": 19,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.57,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 438.0,
+      "connect_ms": 391.0,
       "speed_mbps": null,
-      "streak": 5,
-      "port": 2087,
+      "streak": 6,
+      "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 1812.0,
+      "p95_ms": 484.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       }
     },
     "173.245.58.202": {
@@ -604,21 +604,21 @@
       "speed_mbps": 0.9
     },
     "103.21.244.10": {
-      "seen_count": 12,
-      "last_seen": 1798867118.368105,
-      "last_score": 68.99,
+      "seen_count": 13,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.65,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 422.0,
-      "speed_mbps": null,
-      "streak": 5,
-      "port": 2087,
+      "connect_ms": 375.0,
+      "speed_mbps": 6.638,
+      "streak": 6,
+      "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 484.0,
+      "p95_ms": 453.0,
       "loss_rate": 0.0,
       "colos": {
         "SLC": 1,
-        "LAX": 5
+        "LAX": 6
       }
     },
     "173.245.49.95": {
@@ -845,20 +845,20 @@
       "speed_mbps": 0.0
     },
     "104.19.158.100": {
-      "seen_count": 16,
-      "last_seen": 1798880293.293327,
-      "last_score": 62.87,
+      "seen_count": 17,
+      "last_seen": 1798880976.684927,
+      "last_score": 61.66,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 437.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "streak": 10,
-      "port": 443,
+      "streak": 11,
+      "port": 2096,
       "segment": "104.19.158.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 485.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 9,
+        "LAX": 10,
         "SEA": 1
       }
     },
@@ -958,20 +958,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.208": {
-      "seen_count": 6,
-      "streak": 5,
-      "last_seen": 1798869500.064523,
-      "last_score": 70.94,
+      "seen_count": 7,
+      "streak": 6,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.71,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 8443,
+      "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 532.0,
+      "p95_ms": 515.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       }
     },
     "103.21.244.18": {
@@ -1006,20 +1006,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.206": {
-      "seen_count": 7,
-      "streak": 6,
-      "last_seen": 1798880293.293327,
-      "last_score": 66.07,
+      "seen_count": 8,
+      "streak": 7,
+      "last_seen": 1798880976.684927,
+      "last_score": 71.88,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 391.0,
-      "speed_mbps": null,
+      "connect_ms": 359.0,
+      "speed_mbps": 11.678,
       "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 516.0,
+      "p95_ms": 391.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       }
     },
     "103.21.244.58": {
@@ -1133,20 +1133,20 @@
       }
     },
     "103.21.244.143": {
-      "seen_count": 4,
-      "streak": 3,
-      "last_seen": 1798867118.368105,
-      "last_score": 68.39,
+      "seen_count": 5,
+      "streak": 4,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.8,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": null,
-      "port": 2096,
+      "connect_ms": 359.0,
+      "speed_mbps": 8.854,
+      "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 438.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 3
+        "LAX": 4
       }
     },
     "103.21.244.214": {
@@ -1441,39 +1441,39 @@
       "loss_rate": 0.0
     },
     "103.21.244.137": {
-      "seen_count": 5,
-      "streak": 3,
-      "last_seen": 1798859402.548065,
-      "last_score": 65.72,
+      "seen_count": 6,
+      "streak": 4,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.6,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 344.0,
-      "speed_mbps": 0.617,
-      "port": 2096,
+      "connect_ms": 359.0,
+      "speed_mbps": 10.464,
+      "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 375.0,
+      "p95_ms": 390.0,
       "loss_rate": 0.0,
       "colos": {
         "SLC": 1,
-        "LAX": 3
+        "LAX": 4
       }
     },
     "103.21.244.69": {
-      "seen_count": 7,
-      "streak": 5,
-      "last_seen": 1798874006.0105839,
-      "last_score": 65.44,
+      "seen_count": 8,
+      "streak": 6,
+      "last_seen": 1798880976.684927,
+      "last_score": 62.72,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 437.0,
-      "speed_mbps": 0.403,
-      "port": 2083,
+      "connect_ms": 391.0,
+      "speed_mbps": null,
+      "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 531.0,
+      "p95_ms": 532.0,
       "loss_rate": 0.0,
       "colos": {
         "SLC": 1,
-        "LAX": 5
+        "LAX": 6
       }
     },
     "173.245.49.226": {
@@ -1579,20 +1579,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.195": {
-      "seen_count": 8,
-      "streak": 6,
-      "last_seen": 1798880293.293327,
-      "last_score": 66.98,
+      "seen_count": 9,
+      "streak": 7,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.77,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 438.0,
+      "connect_ms": 390.0,
       "speed_mbps": null,
-      "port": 2087,
+      "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 484.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       }
     },
     "103.21.244.70": {
@@ -1610,20 +1610,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.112": {
-      "seen_count": 8,
-      "streak": 6,
-      "last_seen": 1798867118.368105,
-      "last_score": 66.95,
+      "seen_count": 9,
+      "streak": 7,
+      "last_seen": 1798880976.684927,
+      "last_score": 69.69,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 422.0,
-      "speed_mbps": null,
-      "port": 2053,
+      "connect_ms": 359.0,
+      "speed_mbps": 9.682,
+      "port": 2087,
       "segment": "103.21.244.0/24",
-      "p95_ms": 1515.0,
+      "p95_ms": 406.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       }
     },
     "103.21.244.66": {
@@ -1713,74 +1713,74 @@
       }
     },
     "103.21.244.75": {
-      "seen_count": 9,
-      "streak": 6,
-      "last_seen": 1798880293.293327,
-      "last_score": 64.72,
+      "seen_count": 10,
+      "streak": 7,
+      "last_seen": 1798880976.684927,
+      "last_score": 55.74,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 437.0,
-      "speed_mbps": null,
-      "port": 443,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 485.0,
-      "loss_rate": 0.0,
-      "colos": {
-        "SLC": 1,
-        "LAX": 6
-      }
-    },
-    "103.21.244.117": {
-      "seen_count": 9,
-      "streak": 6,
-      "last_seen": 1798874006.0105839,
-      "last_score": 66.0,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 453.0,
-      "speed_mbps": null,
-      "port": 2087,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 484.0,
-      "loss_rate": 0.0,
-      "colos": {
-        "SLC": 1,
-        "LAX": 6
-      }
-    },
-    "103.21.244.193": {
-      "seen_count": 6,
-      "streak": 3,
-      "last_seen": 1798857653.215932,
-      "last_score": 66.54,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 344.0,
-      "speed_mbps": 0.639,
-      "port": 2083,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 360.0,
-      "loss_rate": 0.0,
-      "colos": {
-        "SLC": 1,
-        "LAX": 3
-      }
-    },
-    "103.21.244.179": {
-      "seen_count": 8,
-      "streak": 6,
-      "last_seen": 1798869500.064523,
-      "last_score": 72.62,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 422.0,
+      "connect_ms": 391.0,
       "speed_mbps": null,
       "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 813.0,
       "loss_rate": 0.0,
       "colos": {
-        "LAX": 6
+        "SLC": 1,
+        "LAX": 7
+      }
+    },
+    "103.21.244.117": {
+      "seen_count": 10,
+      "streak": 7,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.96,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 390.0,
+      "speed_mbps": null,
+      "port": 8443,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 422.0,
+      "loss_rate": 0.0,
+      "colos": {
+        "SLC": 1,
+        "LAX": 7
+      }
+    },
+    "103.21.244.193": {
+      "seen_count": 7,
+      "streak": 4,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.58,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 359.0,
+      "speed_mbps": 9.767,
+      "port": 2096,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 469.0,
+      "loss_rate": 0.0,
+      "colos": {
+        "SLC": 1,
+        "LAX": 4
+      }
+    },
+    "103.21.244.179": {
+      "seen_count": 9,
+      "streak": 7,
+      "last_seen": 1798880976.684927,
+      "last_score": 69.54,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 2083,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 391.0,
+      "loss_rate": 0.0,
+      "colos": {
+        "LAX": 7
       }
     },
     "103.21.244.109": {
@@ -1874,21 +1874,21 @@
       "loss_rate": 0.0
     },
     "173.245.49.9": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 4,
+        "LAX": 5,
         "SEA": 1
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 64.56,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.73,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": 11.614,
+      "connect_ms": 360.0,
+      "speed_mbps": 8.191,
       "port": 443,
       "segment": "173.245.49.0/24",
-      "p95_ms": 438.0,
+      "p95_ms": 422.0,
       "loss_rate": 0.0
     },
     "173.245.49.126": {
@@ -1910,39 +1910,39 @@
       "loss_rate": 0.0
     },
     "173.245.49.85": {
+      "seen_count": 8,
+      "streak": 8,
+      "colos": {
+        "LAX": 7,
+        "SEA": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 61.21,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 359.0,
+      "speed_mbps": 8.302,
+      "port": 443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 500.0,
+      "loss_rate": 0.0
+    },
+    "173.245.49.127": {
       "seen_count": 7,
       "streak": 7,
       "colos": {
         "LAX": 6,
         "SEA": 1
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 65.45,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.97,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 484.0,
-      "speed_mbps": null,
-      "port": 2053,
+      "connect_ms": 344.0,
+      "speed_mbps": 7.3,
+      "port": 443,
       "segment": "173.245.49.0/24",
-      "p95_ms": 500.0,
-      "loss_rate": 0.0
-    },
-    "173.245.49.127": {
-      "seen_count": 6,
-      "streak": 6,
-      "colos": {
-        "LAX": 5,
-        "SEA": 1
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 61.37,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 390.0,
-      "speed_mbps": null,
-      "port": 2087,
-      "segment": "173.245.49.0/24",
-      "p95_ms": 515.0,
+      "p95_ms": 375.0,
       "loss_rate": 0.0
     },
     "173.245.49.30": {
@@ -1963,21 +1963,21 @@
       "loss_rate": 0.0
     },
     "173.245.49.225": {
-      "seen_count": 4,
-      "streak": 4,
+      "seen_count": 5,
+      "streak": 5,
       "colos": {
-        "LAX": 3,
+        "LAX": 4,
         "SEA": 1
       },
-      "last_seen": 1798867118.368105,
-      "last_score": 63.64,
+      "last_seen": 1798880976.684927,
+      "last_score": 61.23,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2096,
+      "port": 2053,
       "segment": "173.245.49.0/24",
-      "p95_ms": 531.0,
+      "p95_ms": 453.0,
       "loss_rate": 0.0
     },
     "173.245.49.175": {
@@ -2399,21 +2399,21 @@
       "loss_rate": 0.0
     },
     "173.245.49.86": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 5,
+        "LAX": 6,
         "SEA": 1
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 61.4,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.3,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 453.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
       "port": 2087,
       "segment": "173.245.49.0/24",
-      "p95_ms": 547.0,
+      "p95_ms": 438.0,
       "loss_rate": 0.0
     },
     "173.245.49.214": {
@@ -2487,39 +2487,39 @@
       "loss_rate": 0.0
     },
     "172.64.152.132": {
-      "seen_count": 7,
-      "streak": 7,
+      "seen_count": 8,
+      "streak": 8,
       "colos": {
-        "LAX": 6,
+        "LAX": 7,
         "SEA": 1
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 63.62,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.04,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": 12.313,
-      "port": 2087,
+      "connect_ms": 390.0,
+      "speed_mbps": null,
+      "port": 2096,
       "segment": "172.64.152.0/24",
-      "p95_ms": 531.0,
+      "p95_ms": 453.0,
       "loss_rate": 0.0
     },
     "103.21.244.92": {
-      "seen_count": 8,
-      "streak": 7,
+      "seen_count": 9,
+      "streak": 8,
       "colos": {
         "SLC": 1,
-        "LAX": 7
+        "LAX": 8
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 63.41,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.95,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 359.0,
-      "speed_mbps": 7.641,
-      "port": 443,
+      "connect_ms": 421.0,
+      "speed_mbps": null,
+      "port": 8443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 469.0,
+      "p95_ms": 500.0,
       "loss_rate": 0.0
     },
     "103.21.244.138": {
@@ -2577,21 +2577,21 @@
       "loss_rate": 0.0
     },
     "103.21.244.86": {
-      "seen_count": 7,
-      "streak": 6,
+      "seen_count": 8,
+      "streak": 7,
       "colos": {
         "SLC": 1,
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 63.69,
+      "last_seen": 1798880976.684927,
+      "last_score": 64.17,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 437.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2053,
+      "port": 2087,
       "segment": "103.21.244.0/24",
-      "p95_ms": 516.0,
+      "p95_ms": 468.0,
       "loss_rate": 0.0
     },
     "103.21.244.83": {
@@ -2663,37 +2663,37 @@
       "loss_rate": 0.0
     },
     "103.21.244.229": {
+      "seen_count": 8,
+      "streak": 8,
+      "colos": {
+        "LAX": 8
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 66.66,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 391.0,
+      "speed_mbps": null,
+      "port": 2087,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 485.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.212": {
       "seen_count": 7,
       "streak": 7,
       "colos": {
         "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 66.81,
+      "last_seen": 1798880976.684927,
+      "last_score": 64.14,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": 9.166,
-      "port": 2083,
+      "connect_ms": 360.0,
+      "speed_mbps": 6.354,
+      "port": 443,
       "segment": "103.21.244.0/24",
       "p95_ms": 500.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.212": {
-      "seen_count": 6,
-      "streak": 6,
-      "colos": {
-        "LAX": 6
-      },
-      "last_seen": 1798869500.064523,
-      "last_score": 72.38,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": null,
-      "port": 2087,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 485.0,
       "loss_rate": 0.0
     },
     "103.21.244.141": {
@@ -2714,37 +2714,37 @@
       "loss_rate": 0.0
     },
     "103.21.244.97": {
-      "seen_count": 6,
-      "streak": 6,
-      "colos": {
-        "LAX": 6
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 66.37,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 344.0,
-      "speed_mbps": 4.814,
-      "port": 2087,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 375.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.107": {
       "seen_count": 7,
       "streak": 7,
       "colos": {
         "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 67.66,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.83,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 437.0,
+      "connect_ms": 360.0,
+      "speed_mbps": 9.043,
+      "port": 2087,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 484.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.107": {
+      "seen_count": 8,
+      "streak": 8,
+      "colos": {
+        "LAX": 8
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 69.75,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 375.0,
       "speed_mbps": null,
       "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 485.0,
+      "p95_ms": 375.0,
       "loss_rate": 0.0
     },
     "103.21.244.196": {
@@ -2799,20 +2799,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.84": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 72.08,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.22,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 390.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2096,
+      "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 407.0,
+      "p95_ms": 500.0,
       "loss_rate": 0.0
     },
     "103.21.244.221": {
@@ -2850,71 +2850,71 @@
       "loss_rate": 0.0
     },
     "103.21.244.48": {
-      "seen_count": 4,
-      "streak": 4,
+      "seen_count": 5,
+      "streak": 5,
       "colos": {
-        "LAX": 4
+        "LAX": 5
       },
-      "last_seen": 1798863379.7199318,
-      "last_score": 64.27,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 422.0,
-      "speed_mbps": null,
-      "port": 443,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 1750.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.151": {
-      "seen_count": 6,
-      "streak": 6,
-      "colos": {
-        "LAX": 6
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 65.24,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": 7.742,
-      "port": 2053,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 516.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.178": {
-      "seen_count": 4,
-      "streak": 4,
-      "colos": {
-        "LAX": 4
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 53.1,
+      "last_seen": 1798880976.684927,
+      "last_score": 67.09,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 390.0,
       "speed_mbps": null,
+      "port": 2083,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 407.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.151": {
+      "seen_count": 7,
+      "streak": 7,
+      "colos": {
+        "LAX": 7
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 68.67,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 359.0,
+      "speed_mbps": 9.089,
+      "port": 443,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 422.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.178": {
+      "seen_count": 5,
+      "streak": 5,
+      "colos": {
+        "LAX": 5
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 66.52,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 391.0,
+      "speed_mbps": null,
       "port": 2096,
       "segment": "103.21.244.0/24",
-      "p95_ms": 484.0,
-      "loss_rate": 0.167
+      "p95_ms": 407.0,
+      "loss_rate": 0.0
     },
     "103.21.244.202": {
-      "seen_count": 4,
-      "streak": 4,
+      "seen_count": 5,
+      "streak": 5,
       "colos": {
-        "LAX": 4
+        "LAX": 5
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 63.2,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.01,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
-      "speed_mbps": 7.194,
-      "port": 443,
+      "speed_mbps": null,
+      "port": 2087,
       "segment": "103.21.244.0/24",
-      "p95_ms": 469.0,
+      "p95_ms": 438.0,
       "loss_rate": 0.0
     },
     "103.21.244.169": {
@@ -2986,37 +2986,37 @@
       "loss_rate": 0.0
     },
     "103.21.244.73": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 67.28,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.96,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 391.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 8443,
+      "port": 2053,
       "segment": "103.21.244.0/24",
       "p95_ms": 469.0,
       "loss_rate": 0.0
     },
     "103.21.244.44": {
-      "seen_count": 4,
-      "streak": 4,
+      "seen_count": 5,
+      "streak": 5,
       "colos": {
-        "LAX": 4
+        "LAX": 5
       },
-      "last_seen": 1798867118.368105,
-      "last_score": 63.87,
+      "last_seen": 1798880976.684927,
+      "last_score": 64.99,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 438.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2087,
+      "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 1860.0,
+      "p95_ms": 469.0,
       "loss_rate": 0.0
     },
     "103.21.244.50": {
@@ -3037,71 +3037,71 @@
       "loss_rate": 0.0
     },
     "103.21.244.111": {
-      "seen_count": 4,
-      "streak": 4,
-      "colos": {
-        "LAX": 4
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 62.57,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 391.0,
-      "speed_mbps": null,
-      "port": 2087,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 516.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.102": {
-      "seen_count": 6,
-      "streak": 6,
-      "colos": {
-        "LAX": 6
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 66.75,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 453.0,
-      "speed_mbps": null,
-      "port": 2087,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 531.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.250": {
       "seen_count": 5,
       "streak": 5,
       "colos": {
         "LAX": 5
       },
-      "last_seen": 1798874006.0105839,
-      "last_score": 66.4,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.01,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 453.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2087,
+      "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 531.0,
+      "p95_ms": 469.0,
       "loss_rate": 0.0
     },
-    "103.21.244.239": {
+    "103.21.244.102": {
       "seen_count": 7,
       "streak": 7,
       "colos": {
         "LAX": 7
       },
-      "last_seen": 1798868866.339745,
-      "last_score": 70.4,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.46,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 391.0,
-      "speed_mbps": 0.525,
+      "speed_mbps": null,
       "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 531.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.250": {
+      "seen_count": 6,
+      "streak": 6,
+      "colos": {
+        "LAX": 6
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 68.24,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 443,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 422.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.239": {
+      "seen_count": 8,
+      "streak": 8,
+      "colos": {
+        "LAX": 8
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 71.15,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 359.0,
+      "speed_mbps": 13.578,
+      "port": 2096,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 469.0,
       "loss_rate": 0.0
     },
     "103.21.244.24": {
@@ -3122,35 +3122,35 @@
       "loss_rate": 0.0
     },
     "103.21.244.11": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 70.18,
+      "last_seen": 1798880976.684927,
+      "last_score": 67.42,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 359.0,
-      "speed_mbps": 9.468,
+      "connect_ms": 422.0,
+      "speed_mbps": null,
       "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 391.0,
+      "p95_ms": 484.0,
       "loss_rate": 0.0
     },
     "103.21.244.122": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 67.0,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.16,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 453.0,
+      "connect_ms": 391.0,
       "speed_mbps": null,
-      "port": 2053,
+      "port": 2087,
       "segment": "103.21.244.0/24",
       "p95_ms": 500.0,
       "loss_rate": 0.0
@@ -3207,20 +3207,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.162": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 70.89,
+      "last_seen": 1798880976.684927,
+      "last_score": 68.01,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 390.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
       "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 438.0,
       "loss_rate": 0.0
     },
     "103.21.244.248": {
@@ -3241,71 +3241,71 @@
       "loss_rate": 0.0
     },
     "103.21.244.98": {
-      "seen_count": 4,
-      "streak": 4,
+      "seen_count": 5,
+      "streak": 5,
       "colos": {
-        "LAX": 4
+        "LAX": 5
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 64.69,
+      "last_seen": 1798880976.684927,
+      "last_score": 67.78,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 390.0,
-      "speed_mbps": null,
-      "port": 443,
+      "connect_ms": 375.0,
+      "speed_mbps": 8.399,
+      "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 2860.0,
+      "p95_ms": 391.0,
       "loss_rate": 0.0
     },
     "103.21.244.74": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 66.77,
+      "last_seen": 1798880976.684927,
+      "last_score": 69.28,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 406.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2053,
+      "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 391.0,
       "loss_rate": 0.0
     },
     "103.21.244.57": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798874006.0105839,
-      "last_score": 67.8,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.4,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 453.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2083,
+      "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 547.0,
+      "p95_ms": 484.0,
       "loss_rate": 0.0
     },
     "103.21.244.173": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 65.62,
+      "last_seen": 1798880976.684927,
+      "last_score": 67.77,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 359.0,
-      "speed_mbps": 8.409,
-      "port": 2096,
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 8443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 438.0,
       "loss_rate": 0.0
     },
     "103.21.244.113": {
@@ -3326,54 +3326,54 @@
       "loss_rate": 0.0
     },
     "103.21.244.131": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       },
-      "last_seen": 1798874006.0105839,
-      "last_score": 67.02,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.41,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 406.0,
-      "speed_mbps": 0.42,
+      "connect_ms": 360.0,
+      "speed_mbps": 8.076,
       "port": 2053,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 547.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.166": {
-      "seen_count": 5,
-      "streak": 5,
-      "colos": {
-        "LAX": 5
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 65.27,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 422.0,
-      "speed_mbps": null,
-      "port": 2087,
       "segment": "103.21.244.0/24",
       "p95_ms": 500.0,
       "loss_rate": 0.0
     },
-    "103.21.244.91": {
-      "seen_count": 4,
-      "streak": 4,
+    "103.21.244.166": {
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 4
+        "LAX": 6
       },
-      "last_seen": 1798859402.548065,
-      "last_score": 70.86,
+      "last_seen": 1798880976.684927,
+      "last_score": 69.78,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 359.0,
-      "speed_mbps": null,
-      "port": 2096,
+      "connect_ms": 360.0,
+      "speed_mbps": 9.159,
+      "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 406.0,
+      "p95_ms": 391.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.91": {
+      "seen_count": 5,
+      "streak": 5,
+      "colos": {
+        "LAX": 5
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 67.51,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": 8.997,
+      "port": 2083,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 422.0,
       "loss_rate": 0.0
     },
     "103.21.244.185": {
@@ -3394,20 +3394,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.59": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 63.85,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.26,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 391.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 443,
+      "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 531.0,
+      "p95_ms": 484.0,
       "loss_rate": 0.0
     },
     "103.21.244.142": {
@@ -3445,37 +3445,37 @@
       "loss_rate": 0.0
     },
     "103.21.244.241": {
-      "seen_count": 5,
-      "streak": 5,
-      "colos": {
-        "LAX": 5
-      },
-      "last_seen": 1798867118.368105,
-      "last_score": 70.6,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 391.0,
-      "speed_mbps": null,
-      "port": 2053,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 515.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.14": {
       "seen_count": 6,
       "streak": 6,
       "colos": {
         "LAX": 6
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 66.3,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.62,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 407.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
       "port": 2087,
       "segment": "103.21.244.0/24",
       "p95_ms": 516.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.14": {
+      "seen_count": 7,
+      "streak": 7,
+      "colos": {
+        "LAX": 7
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 69.04,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 390.0,
+      "speed_mbps": null,
+      "port": 8443,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 406.0,
       "loss_rate": 0.0
     },
     "103.21.244.104": {
@@ -3513,20 +3513,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.201": {
-      "seen_count": 7,
-      "streak": 7,
+      "seen_count": 8,
+      "streak": 8,
       "colos": {
-        "LAX": 7
+        "LAX": 8
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 66.48,
+      "last_seen": 1798880976.684927,
+      "last_score": 69.23,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
-      "speed_mbps": 8.634,
-      "port": 443,
+      "speed_mbps": null,
+      "port": 2087,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 391.0,
       "loss_rate": 0.0
     },
     "103.21.244.225": {
@@ -3547,37 +3547,37 @@
       "loss_rate": 0.0
     },
     "103.21.244.182": {
+      "seen_count": 6,
+      "streak": 6,
+      "colos": {
+        "LAX": 6
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 65.22,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 359.0,
+      "speed_mbps": 7.903,
+      "port": 8443,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 500.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.106": {
       "seen_count": 5,
       "streak": 5,
       "colos": {
         "LAX": 5
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 66.41,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.58,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 375.0,
+      "connect_ms": 422.0,
       "speed_mbps": null,
-      "port": 8443,
+      "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 1375.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.106": {
-      "seen_count": 4,
-      "streak": 4,
-      "colos": {
-        "LAX": 4
-      },
-      "last_seen": 1798859402.548065,
-      "last_score": 70.68,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": null,
-      "port": 2053,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 422.0,
+      "p95_ms": 453.0,
       "loss_rate": 0.0
     },
     "103.21.244.170": {
@@ -3700,30 +3700,30 @@
       "loss_rate": 0.0
     },
     "103.21.244.186": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 66.65,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.09,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 469.0,
+      "connect_ms": 438.0,
       "speed_mbps": null,
-      "port": 2096,
+      "port": 2087,
       "segment": "103.21.244.0/24",
-      "p95_ms": 1375.0,
+      "p95_ms": 532.0,
       "loss_rate": 0.0
     },
     "103.21.244.60": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 71.99,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.78,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
@@ -3751,37 +3751,37 @@
       "loss_rate": 0.0
     },
     "103.21.244.254": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798874006.0105839,
-      "last_score": 68.08,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.05,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 453.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2096,
+      "port": 8443,
       "segment": "103.21.244.0/24",
       "p95_ms": 531.0,
       "loss_rate": 0.0
     },
     "103.21.244.223": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 68.98,
+      "last_seen": 1798880976.684927,
+      "last_score": 69.44,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2053,
+      "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 406.0,
+      "p95_ms": 391.0,
       "loss_rate": 0.0
     },
     "103.21.244.198": {
@@ -3836,139 +3836,139 @@
       "loss_rate": 0.0
     },
     "103.21.244.5": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 65.17,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 390.0,
-      "speed_mbps": null,
-      "port": 2053,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 531.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.81": {
-      "seen_count": 4,
-      "streak": 4,
-      "colos": {
-        "LAX": 4
-      },
-      "last_seen": 1798867118.368105,
-      "last_score": 69.25,
+      "last_seen": 1798880976.684927,
+      "last_score": 67.24,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2053,
+      "port": 2083,
       "segment": "103.21.244.0/24",
       "p95_ms": 453.0,
       "loss_rate": 0.0
     },
-    "103.21.244.94": {
-      "seen_count": 2,
-      "streak": 2,
-      "colos": {
-        "LAX": 2
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 60.61,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 422.0,
-      "speed_mbps": null,
-      "port": 2096,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 469.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.82": {
+    "103.21.244.81": {
       "seen_count": 5,
       "streak": 5,
       "colos": {
         "LAX": 5
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 63.83,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 391.0,
-      "speed_mbps": null,
-      "port": 443,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 516.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.20": {
-      "seen_count": 5,
-      "streak": 5,
-      "colos": {
-        "LAX": 5
-      },
-      "last_seen": 1798869500.064523,
-      "last_score": 67.1,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 438.0,
-      "speed_mbps": null,
-      "port": 8443,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 750.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.191": {
-      "seen_count": 5,
-      "streak": 5,
-      "colos": {
-        "LAX": 5
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 62.38,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.81,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
-      "speed_mbps": 7.436,
-      "port": 2087,
+      "speed_mbps": null,
+      "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 547.0,
+      "p95_ms": 454.0,
       "loss_rate": 0.0
     },
-    "103.21.244.19": {
+    "103.21.244.94": {
       "seen_count": 3,
       "streak": 3,
       "colos": {
         "LAX": 3
       },
-      "last_seen": 1798867118.368105,
-      "last_score": 67.8,
+      "last_seen": 1798880976.684927,
+      "last_score": 61.39,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 391.0,
-      "speed_mbps": null,
-      "port": 2096,
+      "connect_ms": 360.0,
+      "speed_mbps": 6.415,
+      "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 437.0,
       "loss_rate": 0.0
     },
-    "103.21.244.160": {
+    "103.21.244.82": {
       "seen_count": 6,
       "streak": 6,
       "colos": {
         "LAX": 6
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 71.15,
+      "last_seen": 1798880976.684927,
+      "last_score": 67.19,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
-      "speed_mbps": 10.22,
+      "speed_mbps": null,
       "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 390.0,
+      "p95_ms": 453.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.20": {
+      "seen_count": 6,
+      "streak": 6,
+      "colos": {
+        "LAX": 6
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 66.96,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 360.0,
+      "speed_mbps": 8.727,
+      "port": 443,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 469.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.191": {
+      "seen_count": 6,
+      "streak": 6,
+      "colos": {
+        "LAX": 6
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 68.53,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 2096,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 406.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.19": {
+      "seen_count": 4,
+      "streak": 4,
+      "colos": {
+        "LAX": 4
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 68.33,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": 15.763,
+      "port": 2083,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 531.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.160": {
+      "seen_count": 7,
+      "streak": 7,
+      "colos": {
+        "LAX": 7
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 67.53,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 391.0,
+      "speed_mbps": null,
+      "port": 2083,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 469.0,
       "loss_rate": 0.0
     },
     "103.21.244.172": {
@@ -3989,20 +3989,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.9": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 66.39,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.92,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
-      "speed_mbps": 11.131,
-      "port": 2096,
+      "speed_mbps": null,
+      "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 516.0,
+      "p95_ms": 500.0,
       "loss_rate": 0.0
     },
     "103.21.244.165": {
@@ -4023,20 +4023,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.251": {
-      "seen_count": 4,
-      "streak": 4,
+      "seen_count": 5,
+      "streak": 5,
       "colos": {
-        "LAX": 4
+        "LAX": 5
       },
-      "last_seen": 1798867118.368105,
-      "last_score": 68.82,
+      "last_seen": 1798880976.684927,
+      "last_score": 67.66,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 391.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
       "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 531.0,
+      "p95_ms": 391.0,
       "loss_rate": 0.0
     },
     "103.21.244.227": {
@@ -4057,20 +4057,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.161": {
-      "seen_count": 4,
-      "streak": 4,
+      "seen_count": 5,
+      "streak": 5,
       "colos": {
-        "LAX": 4
+        "LAX": 5
       },
-      "last_seen": 1798867118.368105,
-      "last_score": 69.58,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.26,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 406.0,
       "speed_mbps": null,
-      "port": 2053,
+      "port": 443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 484.0,
+      "p95_ms": 563.0,
       "loss_rate": 0.0
     },
     "103.21.244.78": {
@@ -4091,37 +4091,37 @@
       "loss_rate": 0.0
     },
     "103.21.244.38": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 65.96,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": 8.373,
-      "port": 8443,
-      "segment": "103.21.244.0/24",
-      "p95_ms": 453.0,
-      "loss_rate": 0.0
-    },
-    "103.21.244.15": {
-      "seen_count": 8,
-      "streak": 8,
-      "colos": {
-        "LAX": 8
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 65.73,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.96,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 406.0,
       "speed_mbps": null,
-      "port": 2053,
+      "port": 8443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 532.0,
+      "p95_ms": 485.0,
+      "loss_rate": 0.0
+    },
+    "103.21.244.15": {
+      "seen_count": 9,
+      "streak": 9,
+      "colos": {
+        "LAX": 9
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 67.55,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 359.0,
+      "speed_mbps": 8.296,
+      "port": 2083,
+      "segment": "103.21.244.0/24",
+      "p95_ms": 438.0,
       "loss_rate": 0.0
     },
     "103.21.244.23": {
@@ -4159,20 +4159,20 @@
       "loss_rate": 0.0
     },
     "103.21.244.45": {
-      "seen_count": 2,
-      "streak": 2,
+      "seen_count": 3,
+      "streak": 3,
       "colos": {
-        "LAX": 2
+        "LAX": 3
       },
-      "last_seen": 1798859402.548065,
-      "last_score": 66.63,
+      "last_seen": 1798880976.684927,
+      "last_score": 54.33,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 360.0,
-      "speed_mbps": null,
-      "port": 2053,
+      "connect_ms": 359.0,
+      "speed_mbps": 8.259,
+      "port": 2083,
       "segment": "103.21.244.0/24",
-      "p95_ms": 453.0,
+      "p95_ms": 750.0,
       "loss_rate": 0.0
     },
     "103.21.244.37": {
@@ -4193,37 +4193,37 @@
       "loss_rate": 0.0
     },
     "103.21.244.88": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 69.04,
+      "last_seen": 1798880976.684927,
+      "last_score": 70.42,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 344.0,
-      "speed_mbps": 0.579,
+      "connect_ms": 375.0,
+      "speed_mbps": 10.639,
       "port": 8443,
       "segment": "103.21.244.0/24",
-      "p95_ms": 469.0,
+      "p95_ms": 421.0,
       "loss_rate": 0.0
     },
     "103.21.244.244": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 65.78,
+      "last_seen": 1798880976.684927,
+      "last_score": 67.03,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 453.0,
-      "speed_mbps": null,
-      "port": 443,
+      "connect_ms": 343.0,
+      "speed_mbps": 6.324,
+      "port": 2096,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 391.0,
       "loss_rate": 0.0
     },
     "103.21.244.123": {
@@ -4261,38 +4261,38 @@
       "loss_rate": 0.0
     },
     "103.21.244.40": {
-      "seen_count": 9,
-      "streak": 9,
+      "seen_count": 10,
+      "streak": 10,
       "colos": {
-        "LAX": 9
+        "LAX": 10
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 72.13,
+      "last_seen": 1798880976.684927,
+      "last_score": 66.56,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": null,
-      "port": 2053,
+      "connect_ms": 360.0,
+      "speed_mbps": 8.569,
+      "port": 2096,
       "segment": "103.21.244.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 484.0,
       "loss_rate": 0.0
     },
     "173.245.49.186": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 4,
+        "LAX": 5,
         "SEA": 1
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 65.56,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.05,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 453.0,
+      "connect_ms": 406.0,
       "speed_mbps": null,
-      "port": 443,
+      "port": 2053,
       "segment": "173.245.49.0/24",
-      "p95_ms": 515.0,
+      "p95_ms": 469.0,
       "loss_rate": 0.0
     },
     "173.245.59.160": {
@@ -4313,39 +4313,39 @@
       "loss_rate": 0.0
     },
     "173.245.49.12": {
-      "seen_count": 6,
-      "streak": 6,
-      "colos": {
-        "LAX": 5,
-        "SEA": 1
-      },
-      "last_seen": 1798869500.064523,
-      "last_score": 67.39,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": null,
-      "port": 2096,
-      "segment": "173.245.49.0/24",
-      "p95_ms": 484.0,
-      "loss_rate": 0.0
-    },
-    "173.245.49.34": {
       "seen_count": 7,
       "streak": 7,
       "colos": {
         "LAX": 6,
         "SEA": 1
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 59.71,
+      "last_seen": 1798880976.684927,
+      "last_score": 62.15,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
-      "speed_mbps": 6.888,
-      "port": 2053,
+      "speed_mbps": null,
+      "port": 443,
       "segment": "173.245.49.0/24",
-      "p95_ms": 531.0,
+      "p95_ms": 484.0,
+      "loss_rate": 0.0
+    },
+    "173.245.49.34": {
+      "seen_count": 8,
+      "streak": 8,
+      "colos": {
+        "LAX": 7,
+        "SEA": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 62.92,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 422.0,
+      "speed_mbps": null,
+      "port": 443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 469.0,
       "loss_rate": 0.0
     },
     "173.245.49.155": {
@@ -4367,21 +4367,21 @@
       "loss_rate": 0.0
     },
     "173.245.49.253": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 4,
+        "LAX": 5,
         "SEA": 1
       },
-      "last_seen": 1798860553.9210768,
-      "last_score": 101.22,
+      "last_seen": 1798880976.684927,
+      "last_score": 64.46,
       "family": 4,
-      "colo": "SEA",
-      "connect_ms": 15.41,
-      "speed_mbps": null,
-      "port": 2083,
+      "colo": "LAX",
+      "connect_ms": 359.0,
+      "speed_mbps": 7.415,
+      "port": 8443,
       "segment": "173.245.49.0/24",
-      "p95_ms": 19.56,
+      "p95_ms": 437.0,
       "loss_rate": 0.0
     },
     "173.245.49.52": {
@@ -4473,39 +4473,39 @@
       "loss_rate": 0.0
     },
     "104.19.44.180": {
+      "seen_count": 6,
+      "streak": 6,
+      "colos": {
+        "LAX": 5,
+        "SEA": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 64.12,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 390.0,
+      "speed_mbps": null,
+      "port": 2083,
+      "segment": "104.19.44.0/24",
+      "p95_ms": 485.0,
+      "loss_rate": 0.0
+    },
+    "172.64.152.212": {
       "seen_count": 5,
       "streak": 5,
       "colos": {
         "LAX": 4,
         "SEA": 1
       },
-      "last_seen": 1798860553.9210768,
-      "last_score": 98.04,
-      "family": 4,
-      "colo": "SEA",
-      "connect_ms": 14.99,
-      "speed_mbps": null,
-      "port": 2087,
-      "segment": "104.19.44.0/24",
-      "p95_ms": 19.98,
-      "loss_rate": 0.0
-    },
-    "172.64.152.212": {
-      "seen_count": 4,
-      "streak": 4,
-      "colos": {
-        "LAX": 3,
-        "SEA": 1
-      },
-      "last_seen": 1798867118.368105,
-      "last_score": 63.58,
+      "last_seen": 1798880976.684927,
+      "last_score": 59.3,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 407.0,
-      "speed_mbps": null,
-      "port": 8443,
+      "connect_ms": 375.0,
+      "speed_mbps": 7.05,
+      "port": 443,
       "segment": "172.64.152.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 485.0,
       "loss_rate": 0.0
     },
     "104.18.41.152": {
@@ -4597,21 +4597,21 @@
       "loss_rate": 0.0
     },
     "104.19.42.99": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 5,
+        "LAX": 6,
         "SEA": 1
       },
-      "last_seen": 1798874006.0105839,
-      "last_score": 61.8,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.93,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 453.0,
-      "speed_mbps": null,
-      "port": 443,
+      "connect_ms": 360.0,
+      "speed_mbps": 9.633,
+      "port": 2083,
       "segment": "104.19.42.0/24",
-      "p95_ms": 547.0,
+      "p95_ms": 438.0,
       "loss_rate": 0.0
     },
     "104.19.57.154": {
@@ -4650,20 +4650,20 @@
       "loss_rate": 0.0
     },
     "8.6.112.29": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 6
+        "LAX": 7
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 62.77,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.67,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 406.0,
-      "speed_mbps": null,
-      "port": 443,
+      "connect_ms": 359.0,
+      "speed_mbps": 7.935,
+      "port": 2096,
       "segment": "8.6.112.0/24",
-      "p95_ms": 547.0,
+      "p95_ms": 484.0,
       "loss_rate": 0.0
     },
     "104.18.41.22": {
@@ -4703,92 +4703,92 @@
       "loss_rate": 0.0
     },
     "104.17.215.87": {
-      "seen_count": 7,
-      "streak": 7,
+      "seen_count": 8,
+      "streak": 8,
       "colos": {
-        "LAX": 6,
+        "LAX": 7,
         "SEA": 1
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 60.09,
+      "last_seen": 1798880976.684927,
+      "last_score": 62.62,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 360.0,
+      "speed_mbps": 9.795,
+      "port": 2087,
+      "segment": "104.17.215.0/24",
+      "p95_ms": 484.0,
+      "loss_rate": 0.0
+    },
+    "173.245.49.172": {
+      "seen_count": 5,
+      "streak": 5,
+      "colos": {
+        "LAX": 4,
+        "SEA": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 63.78,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 422.0,
+      "speed_mbps": null,
+      "port": 2083,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 469.0,
+      "loss_rate": 0.0
+    },
+    "5.10.214.30": {
+      "seen_count": 6,
+      "streak": 6,
+      "colos": {
+        "LAX": 6
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 65.05,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2096,
-      "segment": "104.17.215.0/24",
-      "p95_ms": 532.0,
-      "loss_rate": 0.0
-    },
-    "173.245.49.172": {
-      "seen_count": 4,
-      "streak": 4,
-      "colos": {
-        "LAX": 3,
-        "SEA": 1
-      },
-      "last_seen": 1798860553.9210768,
-      "last_score": 97.38,
-      "family": 4,
-      "colo": "SEA",
-      "connect_ms": 16.1,
-      "speed_mbps": null,
-      "port": 2096,
-      "segment": "173.245.49.0/24",
-      "p95_ms": 36.79,
-      "loss_rate": 0.0
-    },
-    "5.10.214.30": {
-      "seen_count": 5,
-      "streak": 5,
-      "colos": {
-        "LAX": 5
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 61.62,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 359.0,
-      "speed_mbps": 7.527,
-      "port": 2087,
+      "port": 443,
       "segment": "5.10.214.0/24",
-      "p95_ms": 484.0,
+      "p95_ms": 453.0,
       "loss_rate": 0.0
     },
     "104.18.38.35": {
-      "seen_count": 6,
-      "streak": 6,
-      "colos": {
-        "LAX": 5,
-        "SEA": 1
-      },
-      "last_seen": 1798869500.064523,
-      "last_score": 65.09,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 453.0,
-      "speed_mbps": null,
-      "port": 2053,
-      "segment": "104.18.38.0/24",
-      "p95_ms": 484.0,
-      "loss_rate": 0.0
-    },
-    "104.18.35.45": {
       "seen_count": 7,
       "streak": 7,
       "colos": {
         "LAX": 6,
         "SEA": 1
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 62.31,
+      "last_seen": 1798880976.684927,
+      "last_score": 64.09,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 437.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
+      "port": 2053,
+      "segment": "104.18.38.0/24",
+      "p95_ms": 406.0,
+      "loss_rate": 0.0
+    },
+    "104.18.35.45": {
+      "seen_count": 8,
+      "streak": 8,
+      "colos": {
+        "LAX": 7,
+        "SEA": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 62.52,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": 9.059,
       "port": 2096,
       "segment": "104.18.35.0/24",
-      "p95_ms": 500.0,
+      "p95_ms": 484.0,
       "loss_rate": 0.0
     },
     "104.18.33.233": {
@@ -4846,21 +4846,21 @@
       "loss_rate": 0.0
     },
     "5.10.215.222": {
-      "seen_count": 6,
-      "streak": 6,
+      "seen_count": 7,
+      "streak": 7,
       "colos": {
-        "LAX": 5,
+        "LAX": 6,
         "SEA": 1
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 65.94,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.65,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 407.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
       "port": 2053,
       "segment": "5.10.215.0/24",
-      "p95_ms": 532.0,
+      "p95_ms": 422.0,
       "loss_rate": 0.0
     },
     "104.19.44.65": {
@@ -4951,38 +4951,38 @@
       "loss_rate": 0.0
     },
     "173.245.49.241": {
-      "seen_count": 7,
-      "streak": 7,
+      "seen_count": 8,
+      "streak": 8,
       "colos": {
-        "LAX": 6,
+        "LAX": 7,
         "SEA": 1
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 63.22,
+      "last_seen": 1798880976.684927,
+      "last_score": 60.82,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": 9.694,
-      "port": 2096,
+      "connect_ms": 359.0,
+      "speed_mbps": 7.186,
+      "port": 443,
       "segment": "173.245.49.0/24",
       "p95_ms": 484.0,
       "loss_rate": 0.0
     },
     "103.21.244.155": {
-      "seen_count": 5,
-      "streak": 5,
+      "seen_count": 6,
+      "streak": 6,
       "colos": {
-        "LAX": 5
+        "LAX": 6
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 66.4,
+      "last_seen": 1798880976.684927,
+      "last_score": 65.88,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 406.0,
+      "connect_ms": 391.0,
       "speed_mbps": null,
-      "port": 8443,
+      "port": 2053,
       "segment": "103.21.244.0/24",
-      "p95_ms": 454.0,
+      "p95_ms": 515.0,
       "loss_rate": 0.0
     },
     "5.10.215.29": {
@@ -5038,73 +5038,73 @@
       "loss_rate": 0.0
     },
     "104.18.35.191": {
-      "seen_count": 5,
-      "streak": 5,
-      "colos": {
-        "LAX": 4,
-        "SEA": 1
-      },
-      "last_seen": 1798869500.064523,
-      "last_score": 59.47,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 453.0,
-      "speed_mbps": null,
-      "port": 443,
-      "segment": "104.18.35.0/24",
-      "p95_ms": 1500.0,
-      "loss_rate": 0.0
-    },
-    "104.17.117.15": {
-      "seen_count": 5,
-      "streak": 5,
-      "colos": {
-        "LAX": 4,
-        "SEA": 1
-      },
-      "last_seen": 1798867118.368105,
-      "last_score": 64.82,
-      "family": 4,
-      "colo": "LAX",
-      "connect_ms": 360.0,
-      "speed_mbps": null,
-      "port": 2083,
-      "segment": "104.17.117.0/24",
-      "p95_ms": 484.0,
-      "loss_rate": 0.0
-    },
-    "104.18.33.161": {
       "seen_count": 6,
       "streak": 6,
       "colos": {
         "LAX": 5,
         "SEA": 1
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 56.21,
+      "last_seen": 1798880976.684927,
+      "last_score": 60.71,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": 7.236,
+      "port": 8443,
+      "segment": "104.18.35.0/24",
+      "p95_ms": 484.0,
+      "loss_rate": 0.0
+    },
+    "104.17.117.15": {
+      "seen_count": 6,
+      "streak": 6,
+      "colos": {
+        "LAX": 5,
+        "SEA": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 62.4,
       "family": 4,
       "colo": "LAX",
       "connect_ms": 453.0,
       "speed_mbps": null,
+      "port": 2087,
+      "segment": "104.17.117.0/24",
+      "p95_ms": 500.0,
+      "loss_rate": 0.0
+    },
+    "104.18.33.161": {
+      "seen_count": 7,
+      "streak": 7,
+      "colos": {
+        "LAX": 6,
+        "SEA": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 61.11,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
       "port": 2053,
       "segment": "104.18.33.0/24",
-      "p95_ms": 750.0,
+      "p95_ms": 485.0,
       "loss_rate": 0.0
     },
     "104.17.147.94": {
-      "seen_count": 8,
-      "streak": 8,
+      "seen_count": 9,
+      "streak": 9,
       "colos": {
-        "SJC": 7,
+        "SJC": 8,
         "SEA": 1
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 65.78,
+      "last_seen": 1798880976.684927,
+      "last_score": 70.98,
       "family": 4,
       "colo": "SJC",
-      "connect_ms": 344.0,
-      "speed_mbps": 10.402,
-      "port": 443,
+      "connect_ms": 359.0,
+      "speed_mbps": 16.139,
+      "port": 2053,
       "segment": "104.17.147.0/24",
       "p95_ms": 391.0,
       "loss_rate": 0.0
@@ -6844,20 +6844,20 @@
       "loss_rate": 0.0
     },
     "2606:4700:14:40a4:1e32:2d40:9ab8:8ed9": {
-      "seen_count": 4,
-      "streak": 4,
+      "seen_count": 5,
+      "streak": 5,
       "colos": {
-        "LAX": 4
+        "LAX": 5
       },
-      "last_seen": 1798878914.6947677,
-      "last_score": 61.69,
+      "last_seen": 1798880976.684927,
+      "last_score": 63.2,
       "family": 6,
       "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": 4.907,
+      "connect_ms": 359.0,
+      "speed_mbps": 7.371,
       "port": 8443,
       "segment": "2606:4700:14:40a4::/64",
-      "p95_ms": 516.0,
+      "p95_ms": 437.0,
       "loss_rate": 0.0
     },
     "2606:4700:14:40a4:1516:52ab:7e2b:3ad8": {
@@ -7286,20 +7286,20 @@
       "loss_rate": 0.0
     },
     "104.16.105.166": {
-      "seen_count": 1,
-      "streak": 1,
+      "seen_count": 2,
+      "streak": 2,
       "colos": {
-        "LAX": 1
+        "LAX": 2
       },
-      "last_seen": 1798863379.7199318,
-      "last_score": 47.16,
+      "last_seen": 1798880976.684927,
+      "last_score": 56.89,
       "family": 4,
       "colo": "LAX",
-      "connect_ms": 375.0,
-      "speed_mbps": 0.506,
-      "port": 2053,
+      "connect_ms": 390.0,
+      "speed_mbps": null,
+      "port": 443,
       "segment": "104.16.105.0/24",
-      "p95_ms": 1344.0,
+      "p95_ms": 485.0,
       "loss_rate": 0.0
     },
     "104.17.110.33": {
@@ -7337,54 +7337,54 @@
       "loss_rate": 0.0
     },
     "2606:4700:14:40a4:1ed5:9ef6:c0b3:2a54": {
-      "seen_count": 3,
-      "streak": 3,
+      "seen_count": 4,
+      "streak": 4,
       "colos": {
-        "LAX": 3
+        "LAX": 4
       },
-      "last_seen": 1798874006.0105839,
-      "last_score": 53.13,
-      "family": 6,
-      "colo": "LAX",
-      "connect_ms": 469.0,
-      "speed_mbps": null,
-      "port": 2083,
-      "segment": "2606:4700:14:40a4::/64",
-      "p95_ms": 1610.0,
-      "loss_rate": 0.0
-    },
-    "2606:4700:14:40a4:15d4:161e:c994:a5ca": {
-      "seen_count": 2,
-      "streak": 2,
-      "colos": {
-        "LAX": 2
-      },
-      "last_seen": 1798880293.293327,
-      "last_score": 57.8,
+      "last_seen": 1798880976.684927,
+      "last_score": 60.74,
       "family": 6,
       "colo": "LAX",
       "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2053,
+      "port": 8443,
       "segment": "2606:4700:14:40a4::/64",
       "p95_ms": 469.0,
       "loss_rate": 0.0
     },
-    "2606:4700::ac:8327:a5e": {
+    "2606:4700:14:40a4:15d4:161e:c994:a5ca": {
       "seen_count": 3,
       "streak": 3,
       "colos": {
         "LAX": 3
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 58.26,
+      "last_seen": 1798880976.684927,
+      "last_score": 59.44,
       "family": 6,
       "colo": "LAX",
-      "connect_ms": 406.0,
+      "connect_ms": 391.0,
       "speed_mbps": null,
       "port": 2087,
+      "segment": "2606:4700:14:40a4::/64",
+      "p95_ms": 485.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700::ac:8327:a5e": {
+      "seen_count": 4,
+      "streak": 4,
+      "colos": {
+        "LAX": 4
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 60.79,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 2083,
       "segment": "2606:4700::/64",
-      "p95_ms": 531.0,
+      "p95_ms": 484.0,
       "loss_rate": 0.0
     },
     "2606:4700:4402::3209:f49d": {
@@ -7575,20 +7575,20 @@
       "loss_rate": 0.0
     },
     "2606:4700:14::fb07:5c90:c209": {
-      "seen_count": 1,
-      "streak": 1,
+      "seen_count": 2,
+      "streak": 2,
       "colos": {
-        "LAX": 1
+        "LAX": 2
       },
-      "last_seen": 1798867118.368105,
-      "last_score": 54.34,
+      "last_seen": 1798880976.684927,
+      "last_score": 57.7,
       "family": 6,
       "colo": "LAX",
-      "connect_ms": 469.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2096,
+      "port": 8443,
       "segment": "2606:4700:14::/64",
-      "p95_ms": 516.0,
+      "p95_ms": 468.0,
       "loss_rate": 0.0
     },
     "2606:4700:4407::ec8c:c2bc:c422": {
@@ -7711,20 +7711,20 @@
       "loss_rate": 0.0
     },
     "2606:4700:14::dccf:b73a:21b8": {
-      "seen_count": 3,
-      "streak": 3,
+      "seen_count": 4,
+      "streak": 4,
       "colos": {
-        "LAX": 3
+        "LAX": 4
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 59.72,
+      "last_seen": 1798880976.684927,
+      "last_score": 62.73,
       "family": 6,
       "colo": "LAX",
-      "connect_ms": 422.0,
-      "speed_mbps": null,
-      "port": 443,
+      "connect_ms": 359.0,
+      "speed_mbps": 8.145,
+      "port": 2087,
       "segment": "2606:4700:14::/64",
-      "p95_ms": 500.0,
+      "p95_ms": 422.0,
       "loss_rate": 0.0
     },
     "2606:4700:14::f962:cb3d:6e59": {
@@ -8000,20 +8000,20 @@
       "loss_rate": 0.0
     },
     "2606:4700:14:40a4:f0dc:913a:9543:bfa6": {
-      "seen_count": 2,
-      "streak": 2,
+      "seen_count": 3,
+      "streak": 3,
       "colos": {
-        "LAX": 2
+        "LAX": 3
       },
-      "last_seen": 1798874006.0105839,
-      "last_score": 56.83,
+      "last_seen": 1798880976.684927,
+      "last_score": 62.34,
       "family": 6,
       "colo": "LAX",
-      "connect_ms": 484.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 2083,
+      "port": 2087,
       "segment": "2606:4700:14:40a4::/64",
-      "p95_ms": 532.0,
+      "p95_ms": 375.0,
       "loss_rate": 0.0
     },
     "104.17.165.232": {
@@ -8034,20 +8034,20 @@
       "loss_rate": 0.0
     },
     "2606:4700:14::dcef:e842:17b0": {
-      "seen_count": 2,
-      "streak": 2,
+      "seen_count": 3,
+      "streak": 3,
       "colos": {
-        "LAX": 2
+        "LAX": 3
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 57.65,
+      "last_seen": 1798880976.684927,
+      "last_score": 58.41,
       "family": 6,
       "colo": "LAX",
-      "connect_ms": 375.0,
+      "connect_ms": 406.0,
       "speed_mbps": null,
-      "port": 2096,
+      "port": 2053,
       "segment": "2606:4700:14::/64",
-      "p95_ms": 469.0,
+      "p95_ms": 531.0,
       "loss_rate": 0.0
     },
     "104.17.183.215": {
@@ -8068,20 +8068,20 @@
       "loss_rate": 0.0
     },
     "2606:4700:14::4a94:3d2c:2e55": {
-      "seen_count": 1,
-      "streak": 1,
+      "seen_count": 2,
+      "streak": 2,
       "colos": {
-        "LAX": 1
+        "LAX": 2
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 54.31,
+      "last_seen": 1798880976.684927,
+      "last_score": 57.87,
       "family": 6,
       "colo": "LAX",
-      "connect_ms": 391.0,
+      "connect_ms": 422.0,
       "speed_mbps": null,
-      "port": 2096,
+      "port": 2087,
       "segment": "2606:4700:14::/64",
-      "p95_ms": 500.0,
+      "p95_ms": 484.0,
       "loss_rate": 0.0
     },
     "2606:4700:440f::714c:8536": {
@@ -8119,20 +8119,20 @@
       "loss_rate": 0.0
     },
     "2606:4700:3036:0:a36a:4a23:4a60:9f3f": {
-      "seen_count": 1,
-      "streak": 1,
+      "seen_count": 2,
+      "streak": 2,
       "colos": {
-        "LAX": 1
+        "LAX": 2
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 54.06,
+      "last_seen": 1798880976.684927,
+      "last_score": 58.66,
       "family": 6,
       "colo": "LAX",
       "connect_ms": 406.0,
       "speed_mbps": null,
-      "port": 2053,
+      "port": 2087,
       "segment": "2606:4700:3036::/64",
-      "p95_ms": 531.0,
+      "p95_ms": 453.0,
       "loss_rate": 0.0
     },
     "104.16.229.178": {
@@ -8306,20 +8306,20 @@
       "loss_rate": 0.0
     },
     "2a06:98c1:3101::726:990f": {
-      "seen_count": 1,
-      "streak": 1,
+      "seen_count": 2,
+      "streak": 2,
       "colos": {
-        "LAX": 1
+        "LAX": 2
       },
-      "last_seen": 1798869500.064523,
-      "last_score": 49.28,
+      "last_seen": 1798880976.684927,
+      "last_score": 57.28,
       "family": 6,
       "colo": "LAX",
-      "connect_ms": 406.0,
+      "connect_ms": 375.0,
       "speed_mbps": null,
-      "port": 443,
+      "port": 2096,
       "segment": "2a06:98c1:3101::/64",
-      "p95_ms": 1438.0,
+      "p95_ms": 469.0,
       "loss_rate": 0.0
     },
     "103.21.244.146": {
@@ -8629,20 +8629,20 @@
       "loss_rate": 0.0
     },
     "2606:4700:14::4992:33ef:ef37": {
-      "seen_count": 1,
-      "streak": 1,
+      "seen_count": 2,
+      "streak": 2,
       "colos": {
-        "LAX": 1
+        "LAX": 2
       },
-      "last_seen": 1798880293.293327,
-      "last_score": 48.81,
+      "last_seen": 1798880976.684927,
+      "last_score": 58.84,
       "family": 6,
       "colo": "LAX",
-      "connect_ms": 359.0,
-      "speed_mbps": 6.321,
+      "connect_ms": 344.0,
+      "speed_mbps": 8.665,
       "port": 443,
       "segment": "2606:4700:14::/64",
-      "p95_ms": 500.0,
+      "p95_ms": 438.0,
       "loss_rate": 0.0
     },
     "2606:4700:4700::87c3:7407": {
@@ -8677,6 +8677,329 @@
       "port": 443,
       "segment": "2606:4700:4407::/64",
       "p95_ms": 516.0,
+      "loss_rate": 0.0
+    },
+    "104.16.126.98": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 52.63,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 359.0,
+      "speed_mbps": 8.059,
+      "port": 2053,
+      "segment": "104.16.126.0/24",
+      "p95_ms": 422.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:3036::acb3:72:273c": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 51.85,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 2087,
+      "segment": "2606:4700:3036::/64",
+      "p95_ms": 406.0,
+      "loss_rate": 0.0
+    },
+    "104.16.0.2": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 51.75,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 443,
+      "segment": "104.16.0.0/24",
+      "p95_ms": 407.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:4404::3108:4cd3:f0ea": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 51.42,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 443,
+      "segment": "2606:4700:4404::/64",
+      "p95_ms": 421.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:4404::6582:7170:dabe": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 50.66,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 390.0,
+      "speed_mbps": null,
+      "port": 2083,
+      "segment": "2606:4700:4404::/64",
+      "p95_ms": 453.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:440e::6ed4:8b8": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 50.63,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 391.0,
+      "speed_mbps": null,
+      "port": 2096,
+      "segment": "2606:4700:440e::/64",
+      "p95_ms": 453.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:4404::fe0b:e1d4:be2": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 50.32,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 8443,
+      "segment": "2606:4700:4404::/64",
+      "p95_ms": 453.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700::9fbc:7ef8:f180": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 50.22,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 390.0,
+      "speed_mbps": null,
+      "port": 8443,
+      "segment": "2606:4700::/64",
+      "p95_ms": 468.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:3036::2b8c:ff42:be03": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 50.1,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 359.0,
+      "speed_mbps": 7.212,
+      "port": 2053,
+      "segment": "2606:4700:3036::/64",
+      "p95_ms": 484.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700::b282:41be:a232": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 50.08,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 437.0,
+      "speed_mbps": null,
+      "port": 2083,
+      "segment": "2606:4700::/64",
+      "p95_ms": 500.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:3036::210:57dc:8979": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 49.97,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 360.0,
+      "speed_mbps": 6.34,
+      "port": 2053,
+      "segment": "2606:4700:3036::/64",
+      "p95_ms": 468.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:4404::1a41:b385:3b43": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 49.84,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 422.0,
+      "speed_mbps": null,
+      "port": 2087,
+      "segment": "2606:4700:4404::/64",
+      "p95_ms": 500.0,
+      "loss_rate": 0.0
+    },
+    "104.16.136.153": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 49.66,
+      "family": 4,
+      "colo": "LAX",
+      "connect_ms": 422.0,
+      "speed_mbps": null,
+      "port": 2087,
+      "segment": "104.16.136.0/24",
+      "p95_ms": 500.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:3036::f1e8:e2f5:8684": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 49.53,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 360.0,
+      "speed_mbps": 7.011,
+      "port": 443,
+      "segment": "2606:4700:3036::/64",
+      "p95_ms": 500.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700::6cde:1e00:23ea": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 49.43,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 2053,
+      "segment": "2606:4700::/64",
+      "p95_ms": 484.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:3036:6ed4:e1ed:36:8916:dace": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 49.24,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 390.0,
+      "speed_mbps": null,
+      "port": 2053,
+      "segment": "2606:4700:3036:6ed4::/64",
+      "p95_ms": 500.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:4404::23e0:986": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 49.23,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 406.0,
+      "speed_mbps": null,
+      "port": 2083,
+      "segment": "2606:4700:4404::/64",
+      "p95_ms": 515.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700:4404::18ed:e69f:bc79": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 48.91,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 375.0,
+      "speed_mbps": null,
+      "port": 2096,
+      "segment": "2606:4700:4404::/64",
+      "p95_ms": 500.0,
+      "loss_rate": 0.0
+    },
+    "2606:4700::33ab:fb44:7fab": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "LAX": 1
+      },
+      "last_seen": 1798880976.684927,
+      "last_score": 48.39,
+      "family": 6,
+      "colo": "LAX",
+      "connect_ms": 390.0,
+      "speed_mbps": null,
+      "port": 8443,
+      "segment": "2606:4700::/64",
+      "p95_ms": 532.0,
       "loss_rate": 0.0
     }
   }

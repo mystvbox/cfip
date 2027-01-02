@@ -1,9 +1,9 @@
 {
-  "last_success_epoch": 1798880293,
-  "last_success_iso": "2027-01-02T16:58:13+0800",
-  "published": 111,
-  "ipv4": 85,
-  "ipv6": 26,
+  "last_success_epoch": 1798880976,
+  "last_success_iso": "2027-01-02T17:09:36+0800",
+  "published": 135,
+  "ipv4": 107,
+  "ipv6": 28,
   "china_verified": 0,
   "china_buckets": {
     "CM": 0,
@@ -44,20 +44,20 @@
         "source": "community",
         "providers": {
           "ipdb_bestcf": 10,
-          "ipdb_bestproxy": 10,
+          "ipdb_bestproxy": "error: The read operation timed out",
           "cmliu_pool": "error: The read operation timed out",
-          "bestcfip_v4": "error: The read operation timed out",
-          "bestcfip_v6": 41,
-          "ipdb_bestcfv6": "error: The read operation timed out",
+          "bestcfip_v4": 107,
+          "bestcfip_v6": "error: The read operation timed out",
+          "ipdb_bestcfv6": 10,
           "cmliu_ipv6": 6,
           "wetest_v4": 15,
           "wetest_v6": 15,
-          "cfnew_catalog": "error: The read operation timed out"
+          "cfnew_catalog": 129
         }
       }
     },
-    "survived_l1_l4": 153,
-    "published": 111,
-    "duration_seconds": 545.1
+    "survived_l1_l4": 151,
+    "published": 135,
+    "duration_seconds": 445.4
   }
 }
