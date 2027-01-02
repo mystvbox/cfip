@@ -1,14 +1,14 @@
 {
-  "last_success_epoch": 1798897047,
-  "last_success_iso": "2027-01-02T21:37:27+0800",
-  "published": 20,
-  "ipv4": 11,
-  "ipv6": 9,
-  "china_verified": 12,
+  "last_success_epoch": 1798899123,
+  "last_success_iso": "2027-01-02T22:12:03+0800",
+  "published": 9,
+  "ipv4": 9,
+  "ipv6": 0,
+  "china_verified": 6,
   "china_buckets": {
-    "CM": 12,
-    "CU": 12,
-    "CT": 12
+    "CM": 6,
+    "CU": 6,
+    "CT": 6
   },
   "stats": {
     "candidates_ipv4": 300,
@@ -35,7 +35,7 @@
         "collectors": {
           "ripe_ris": 5904,
           "routeviews_v4": 2713,
-          "routeviews_v6": 3264
+          "routeviews_v6": 3265
         },
         "v4_prefixes": 2716,
         "v6_prefixes": 3282
@@ -44,21 +44,21 @@
         "source": "community",
         "providers": {
           "ipdb_bestcf": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
-          "ipdb_bestproxy": 10,
-          "cmliu_pool": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
+          "ipdb_bestproxy": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
+          "cmliu_pool": 4,
           "bestcfip_v4": "error: The read operation timed out",
-          "bestcfip_v6": 41,
+          "bestcfip_v6": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
           "ipdb_bestcfv6": 10,
-          "cmliu_ipv6": "error: The read operation timed out",
+          "cmliu_ipv6": 6,
           "wetest_v4": 15,
           "wetest_v6": 15,
           "cfnew_catalog": 129
         }
       }
     },
-    "survived_l1_l4": 105,
-    "china_verified": 12,
-    "published": 20,
-    "duration_seconds": 898.1
+    "survived_l1_l4": 99,
+    "china_verified": 6,
+    "published": 9,
+    "duration_seconds": 1042.4
   }
 }

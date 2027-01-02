@@ -191,6 +191,25 @@ async def speed_probe(ip: str, port: int, sni: str, timeout: float, ctx: ssl.SSL
     }
 
 
+async def tcp_connect_ms(ip: str, port: int, timeout: float) -> float | None:
+    """纯 TCP 握手延迟（CFST 的 TCPing 口径，与客户端测速延迟一致）。
+
+    open_connection 带 ssl 时返回时刻含一次 TLS 握手，在 200ms RTT 的链路上
+    会虚增约一个 RTT（实测 359~453ms vs 客户端 200~306ms）。
+    延迟主口径必须用纯 TCP 时间，否则排序被 TLS 噪声淹没。
+    """
+    loop = asyncio.get_running_loop()
+    t0 = loop.time()
+    try:
+        _reader, writer = await asyncio.wait_for(asyncio.open_connection(ip, port), timeout)
+        ms = (loop.time() - t0) * 1000
+        writer.close()
+        await writer.wait_closed()
+        return ms
+    except Exception:
+        return None
+
+
 async def validate_batch(
     candidates: list[dict],
     config: dict,
@@ -258,14 +277,17 @@ async def validate_batch(
                 })
                 return out
 
-            # 2) 最优端口上做长尾稳定性测试
+            # 2) 最优端口上做长尾稳定性测试：延迟口径用纯 TCP 握手
+            # （与客户端测速一致），colo/fl 证据仍用 HTTP 探测
             rounds_data = []
+            tcp_data = []
             for _ in range(rounds):
                 r = await http_probe(ip, best_port, sni, sni, targets["trace_path"], timeout, ssl_ctx, ua)
                 rounds_data.append(r)
+                tcp_data.append(await tcp_connect_ms(ip, best_port, timeout))
 
         successes = [r for r in rounds_data if r["ok"] and r.get("colo") and r.get("fl")]
-        conns = sorted(r["connect_ms"] for r in successes if r.get("connect_ms") is not None)
+        conns = sorted(t for t in tcp_data if t is not None)
         totals = [r["total_ms"] for r in successes if r.get("total_ms") is not None]
         colo = ""
         for r in successes:

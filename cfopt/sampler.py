@@ -172,6 +172,29 @@ def build(config: dict, raw: dict, limit: int | None = None) -> dict:
             added_off += 1
     log.info(f"official ranges: {added_off} candidates")
 
+    # ---------- 2.5 近端段定向（HKG/SJC 落地段加权） ----------
+    # 本线路实测：162.159.128/17、104.16/13、172.64/13、172.67/16、104.24/14
+    # 落 HKG/SJC 的比例远高于其他段（edgetunnel 随机优选靠大段命中率吃到这批）。
+    # 统一抽样时这些段只占 1/15 配额，稳定子集根本抽不到——单独加权深挖。
+    near_ranges = [
+        ipaddress.ip_network(n) for n in (
+            "162.159.128.0/17", "104.16.0.0/13", "172.64.0.0/13",
+            "172.67.0.0/16", "104.24.0.0/14",
+        )
+    ]
+    near_budget = int(budget_v4 * float(sampling.get("near_range_ratio", 0.25)))
+    added_near = 0
+    for net in near_ranges:
+        per = max(8, near_budget // max(1, len(near_ranges)))
+        for ip in _sample_inside(net, per, rng):
+            if added_near >= near_budget:
+                break
+            if not _in_any(ip, official_v4):
+                continue
+            add(ip, "near_range", str(net))
+            added_near += 1
+    log.info(f"near-range (HKG/SJC): {added_near} candidates")
+
     # ---------- 3. BGP 扩面（每前缀 1 个，扩大 colo 覆盖） ----------
     added_bgp = 0
     for net in bgp_v4:
@@ -213,7 +236,7 @@ def build(config: dict, raw: dict, limit: int | None = None) -> dict:
 
     # 按来源配额取样 —— 早期是「先到先得再截断」，结果排在最后的域名种子与社区种子
     # 在预算小的时候被整组砍掉，通道等于白做。改成每组给保底配额，剩余额度再按序补。
-    groups: dict[str, list[dict]] = {"history": [], "segment": [], "official": [], "bgp": [], "other": []}
+    groups: dict[str, list[dict]] = {"history": [], "segment": [], "official": [], "near": [], "bgp": [], "other": []}
     for c in cands.values():
         src = str(c.get("source") or "")
         if src.startswith("history"):
@@ -222,30 +245,33 @@ def build(config: dict, raw: dict, limit: int | None = None) -> dict:
             groups["segment"].append(c)
         elif src == "official_ranges":
             groups["official"].append(c)
+        elif src == "near_range":
+            groups["near"].append(c)
         elif src == "bgp_ris":
             groups["bgp"].append(c)
         else:
             groups["other"].append(c)
 
     quota = {
-        # 60% 预算押在历史/段扫穿 = 每一轮都在复读同一批地址，榜单纹丝不动。
-        # 改成探索为主：官方段 + BGP + 社区种子占 65%，历史邻域只做锚点。
-        "history": int(budget_v4 * 0.20),
-        "segment": int(budget_v4 * 0.15),
-        "official": int(budget_v4 * 0.30),
-        "bgp": int(budget_v4 * 0.15),
+        # 历史/段扫穿是复读机（每一轮抽到同一批），近端段是唯一能挖出
+        # HKG/SJC 低延迟落点的通道（客户端 188~218ms vs LAX 266~296ms）。
+        "history": int(budget_v4 * 0.15),
+        "segment": int(budget_v4 * 0.10),
+        "official": int(budget_v4 * 0.20),
+        "near": int(budget_v4 * 0.25),
+        "bgp": int(budget_v4 * 0.10),
         "other": max(4, int(budget_v4 * 0.20)),
     }
     picked: list[dict] = []
     taken: set[str] = set()
-    for key in ("history", "segment", "official", "bgp", "other"):
+    for key in ("near", "history", "segment", "official", "bgp", "other"):
         for c in groups[key][: quota[key]]:
             if c["ip"] in taken:
                 continue
             taken.add(c["ip"])
             picked.append(c)
-    # 剩余额度按 history → segment → official → bgp 的顺序补齐
-    for key in ("history", "segment", "official", "bgp", "other"):
+    # 剩余额度按 near → history → segment → official → bgp 的顺序补齐
+    for key in ("near", "history", "segment", "official", "bgp", "other"):
         if len(picked) >= budget_v4:
             break
         for c in groups[key]:

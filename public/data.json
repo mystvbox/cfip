@@ -1,16 +1,17 @@
 {
-  "generated_at": "2027-01-02T21:37:27+0800",
-  "count": 20,
-  "count_ipv4": 11,
-  "count_ipv6": 9,
+  "generated_at": "2027-01-02T22:12:03+0800",
+  "count": 9,
+  "count_ipv4": 9,
+  "count_ipv6": 0,
   "colo_buckets": {
-    "LAX": 19,
-    "DEN": 1
+    "LAX": 7,
+    "SJC": 1,
+    "HKG": 1
   },
   "china_buckets": {
-    "CM": 12,
-    "CU": 12,
-    "CT": 12
+    "CM": 6,
+    "CU": 6,
+    "CT": 6
   },
   "sources": {
     "official": {
@@ -24,7 +25,7 @@
       "collectors": {
         "ripe_ris": 5904,
         "routeviews_v4": 2713,
-        "routeviews_v6": 3264
+        "routeviews_v6": 3265
       },
       "v4_prefixes": 2716,
       "v6_prefixes": 3282
@@ -33,12 +34,12 @@
       "source": "community",
       "providers": {
         "ipdb_bestcf": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
-        "ipdb_bestproxy": 10,
-        "cmliu_pool": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
+        "ipdb_bestproxy": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
+        "cmliu_pool": 4,
         "bestcfip_v4": "error: The read operation timed out",
-        "bestcfip_v6": 41,
+        "bestcfip_v6": "error: <urlopen error _ssl.c:993: The handshake operation timed out>",
         "ipdb_bestcfv6": 10,
-        "cmliu_ipv6": "error: The read operation timed out",
+        "cmliu_ipv6": 6,
         "wetest_v4": 15,
         "wetest_v6": 15,
         "cfnew_catalog": 129
@@ -47,797 +48,140 @@
   },
   "ips": [
     {
-      "ip": "103.21.244.57",
-      "port": 2083,
+      "ip": "172.64.159.26",
+      "port": 2096,
       "colo": "LAX",
-      "score": 69.06,
+      "score": 62.7,
       "success_rate": 1.0,
-      "connect_ms": 453.0,
-      "jitter_ms": 26.5,
-      "speed_mbps": 4.585,
-      "source": "history_neighborhood",
+      "connect_ms": 250.0,
+      "jitter_ms": 37.78,
+      "speed_mbps": 3.685,
+      "source": "community:cfnew_catalog",
       "endpoint_ok": true,
       "carriers": {
         "CU": {
-          "ok": 4,
-          "total": 4,
-          "rtt_ms": 260.5,
+          "ok": 5,
+          "total": 5,
+          "rtt_ms": 284.0,
           "colo": "LAX",
           "asn": 4837
         },
         "CT": {
           "ok": 5,
           "total": 5,
-          "rtt_ms": 183.0,
-          "colo": "LAX",
-          "asn": 4134
-        },
-        "CM": {
-          "ok": 2,
-          "total": 2,
-          "rtt_ms": 111.0,
-          "colo": "HKG",
-          "asn": 56041
-        }
-      },
-      "china_rtt_ms": 183.0,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 515.0,
-      "loss_rate": 0.0,
-      "streak": 8,
-      "segment": "103.21.244.0/24",
-      "segment_score": 1.0,
-      "colo_drift": 1,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "2606:4700:4407::e3f9:eb9d:b036",
-      "port": 2053,
-      "colo": "LAX",
-      "score": 67.02,
-      "success_rate": 1.0,
-      "connect_ms": 421.0,
-      "jitter_ms": 31.87,
-      "speed_mbps": 4.537,
-      "source": "seed_subnet_expansion",
-      "endpoint_ok": true,
-      "carriers": {
-        "CU": {
-          "ok": 6,
-          "total": 6,
-          "rtt_ms": 252.5,
-          "colo": "LAX",
-          "asn": 4837
-        },
-        "CT": {
-          "ok": 3,
-          "total": 3,
-          "rtt_ms": 67.0,
+          "rtt_ms": 77.0,
           "colo": "SIN",
           "asn": 4134
         },
         "CM": {
-          "ok": 1,
-          "total": 1,
-          "rtt_ms": 61.0,
-          "colo": "TPE",
-          "asn": 56041
-        }
-      },
-      "china_rtt_ms": 67.0,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 453.0,
-      "loss_rate": 0.0,
-      "streak": 3,
-      "segment": "2606:4700:4407::/64",
-      "segment_score": 0.5,
-      "colo_drift": 1,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "103.21.244.9",
-      "port": 443,
-      "colo": "LAX",
-      "score": 66.46,
-      "success_rate": 1.0,
-      "connect_ms": 422.0,
-      "jitter_ms": 72.89,
-      "speed_mbps": 6.397,
-      "source": "segment_scan",
-      "endpoint_ok": true,
-      "carriers": {
-        "CU": {
-          "ok": 4,
-          "total": 4,
-          "rtt_ms": 313.5,
-          "colo": "LAX",
-          "asn": 4837
-        },
-        "CT": {
-          "ok": 5,
-          "total": 5,
-          "rtt_ms": 181.0,
-          "colo": "LAX",
-          "asn": 4134
-        },
-        "CM": {
           "ok": 2,
           "total": 2,
-          "rtt_ms": 121.5,
-          "colo": "LAX",
-          "asn": 56041
+          "rtt_ms": 140.5,
+          "colo": "HKG",
+          "asn": 56048
         }
       },
-      "china_rtt_ms": 181.0,
+      "china_rtt_ms": 140.5,
       "ports_alive": [
         443,
-        2053,
         2083,
         2087,
         2096,
         8443
       ],
-      "p95_ms": 578.0,
+      "p95_ms": 313.0,
       "loss_rate": 0.0,
-      "streak": 8,
-      "segment": "103.21.244.0/24",
+      "streak": 1,
+      "segment": "172.64.159.0/24",
       "segment_score": 1.0,
       "colo_drift": 1,
-      "port_redundancy": 6
+      "port_redundancy": 5
     },
     {
-      "ip": "103.21.244.173",
+      "ip": "173.245.49.226",
       "port": 2087,
       "colo": "LAX",
-      "score": 60.4,
+      "score": 62.42,
       "success_rate": 1.0,
-      "connect_ms": 469.0,
-      "jitter_ms": 51.59,
-      "speed_mbps": 4.447,
+      "connect_ms": 234.0,
+      "jitter_ms": 31.96,
+      "speed_mbps": 3.008,
       "source": "history_neighborhood",
       "endpoint_ok": true,
-      "carriers": {},
-      "china_rtt_ms": null,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 547.0,
-      "loss_rate": 0.0,
-      "streak": 7,
-      "segment": "103.21.244.0/24",
-      "segment_score": 1.0,
-      "colo_drift": 1,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "2606:4700:4407::ec8c:c2bc:c422",
-      "port": 2053,
-      "colo": "LAX",
-      "score": 59.23,
-      "success_rate": 1.0,
-      "connect_ms": 453.0,
-      "jitter_ms": 104.66,
-      "speed_mbps": 4.493,
-      "source": "seed_subnet_expansion",
-      "endpoint_ok": true,
       "carriers": {
         "CU": {
-          "ok": 6,
-          "total": 6,
-          "rtt_ms": 297.0,
-          "colo": "LAX",
-          "asn": 4837
-        },
-        "CT": {
-          "ok": 3,
-          "total": 3,
-          "rtt_ms": 64.0,
-          "colo": "SIN",
-          "asn": 4134
-        },
-        "CM": {
-          "ok": 1,
-          "total": 1,
-          "rtt_ms": 61.0,
-          "colo": "TPE",
-          "asn": 56041
-        }
-      },
-      "china_rtt_ms": 64.0,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 719.0,
-      "loss_rate": 0.0,
-      "streak": 2,
-      "segment": "2606:4700:4407::/64",
-      "segment_score": 0.5,
-      "colo_drift": 1,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "103.31.4.56",
-      "port": 2096,
-      "colo": "DEN",
-      "score": 57.88,
-      "success_rate": 1.0,
-      "connect_ms": 437.0,
-      "jitter_ms": 16.71,
-      "speed_mbps": 6.128,
-      "source": "official_ranges",
-      "endpoint_ok": true,
-      "carriers": {
-        "CU": {
-          "ok": 4,
-          "total": 4,
-          "rtt_ms": 281.5,
-          "colo": "DEN",
-          "asn": 4837
-        },
-        "CT": {
           "ok": 5,
           "total": 5,
-          "rtt_ms": 201.0,
-          "colo": "DEN",
-          "asn": 4134
-        },
-        "CM": {
-          "ok": 2,
-          "total": 2,
-          "rtt_ms": 247.0,
-          "colo": "ORD",
-          "asn": 56041
-        }
-      },
-      "china_rtt_ms": 247.0,
-      "ports_alive": [
-        2096
-      ],
-      "p95_ms": 469.0,
-      "loss_rate": 0.0,
-      "streak": 1,
-      "segment": "103.31.4.0/24",
-      "segment_score": 0.25,
-      "colo_drift": 1,
-      "port_redundancy": 1
-    },
-    {
-      "ip": "2606:4700:3036::9fbc:7ef8:f180",
-      "port": 443,
-      "colo": "LAX",
-      "score": 57.21,
-      "success_rate": 1.0,
-      "connect_ms": 406.0,
-      "jitter_ms": 52.32,
-      "speed_mbps": 3.968,
-      "source": "seed_subnet_expansion",
-      "endpoint_ok": true,
-      "carriers": {
-        "CU": {
-          "ok": 6,
-          "total": 6,
-          "rtt_ms": 275.5,
-          "colo": "LAX",
-          "asn": 4837
-        },
-        "CT": {
-          "ok": 2,
-          "total": 3,
-          "rtt_ms": 229.5,
-          "colo": "AMS",
-          "asn": 4134
-        },
-        "CM": {
-          "ok": 1,
-          "total": 1,
-          "rtt_ms": 62.0,
-          "colo": "TPE",
-          "asn": 56041
-        }
-      },
-      "china_rtt_ms": 229.5,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 516.0,
-      "loss_rate": 0.0,
-      "streak": 1,
-      "segment": "2606:4700:3036::/64",
-      "segment_score": 1.0,
-      "colo_drift": 1,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "173.245.49.99",
-      "port": 2096,
-      "colo": "LAX",
-      "score": 57.18,
-      "success_rate": 1.0,
-      "connect_ms": 406.0,
-      "jitter_ms": 66.35,
-      "speed_mbps": 3.43,
-      "source": "history_neighborhood",
-      "endpoint_ok": true,
-      "carriers": {
-        "CU": {
-          "ok": 4,
-          "total": 4,
-          "rtt_ms": 287.0,
+          "rtt_ms": 293.0,
           "colo": "LAX",
           "asn": 4837
         },
         "CT": {
           "ok": 5,
           "total": 5,
-          "rtt_ms": 174.0,
-          "colo": "SJC",
+          "rtt_ms": 165.0,
+          "colo": "LAX",
           "asn": 4134
         },
         "CM": {
           "ok": 2,
           "total": 2,
-          "rtt_ms": 197.5,
+          "rtt_ms": 1208.0,
           "colo": "LAX",
-          "asn": 56041
+          "asn": 56048
         }
       },
-      "china_rtt_ms": 197.5,
+      "china_rtt_ms": 293.0,
       "ports_alive": [
         443,
         2053,
-        2083,
         2087,
         2096,
         8443
       ],
-      "p95_ms": 563.0,
+      "p95_ms": 312.0,
       "loss_rate": 0.0,
       "streak": 8,
       "segment": "173.245.49.0/24",
-      "segment_score": 0.25,
+      "segment_score": 1.0,
       "colo_drift": 2,
-      "port_redundancy": 6
+      "port_redundancy": 5
     },
     {
-      "ip": "103.21.244.48",
-      "port": 2087,
-      "colo": "LAX",
-      "score": 56.82,
-      "success_rate": 1.0,
-      "connect_ms": 437.0,
-      "jitter_ms": 143.87,
-      "speed_mbps": 4.21,
-      "source": "history_neighborhood",
-      "endpoint_ok": true,
-      "carriers": {
-        "CU": {
-          "ok": 4,
-          "total": 4,
-          "rtt_ms": 233.0,
-          "colo": "LAX",
-          "asn": 4837
-        },
-        "CT": {
-          "ok": 5,
-          "total": 5,
-          "rtt_ms": 1211.0,
-          "colo": "LAX",
-          "asn": 4134
-        },
-        "CM": {
-          "ok": 2,
-          "total": 2,
-          "rtt_ms": 190.0,
-          "colo": "LAX",
-          "asn": 56041
-        }
-      },
-      "china_rtt_ms": 233.0,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 828.0,
-      "loss_rate": 0.0,
-      "streak": 6,
-      "segment": "103.21.244.0/24",
-      "segment_score": 1.0,
-      "colo_drift": 1,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "172.64.158.234",
+      "ip": "104.17.149.155",
       "port": 2053,
-      "colo": "LAX",
-      "score": 56.24,
+      "colo": "SJC",
+      "score": 61.66,
       "success_rate": 1.0,
-      "connect_ms": 437.0,
-      "jitter_ms": 50.65,
-      "speed_mbps": 5.551,
-      "source": "community:wetest_v4",
-      "endpoint_ok": true,
-      "carriers": {
-        "CU": {
-          "ok": 4,
-          "total": 4,
-          "rtt_ms": 263.5,
-          "colo": "LAX",
-          "asn": 4837
-        },
-        "CT": {
-          "ok": 5,
-          "total": 5,
-          "rtt_ms": 67.0,
-          "colo": "SIN",
-          "asn": 4134
-        },
-        "CM": {
-          "ok": 2,
-          "total": 2,
-          "rtt_ms": 165.0,
-          "colo": "HKG",
-          "asn": 56041
-        }
-      },
-      "china_rtt_ms": 165.0,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 516.0,
-      "loss_rate": 0.0,
-      "streak": 0,
-      "segment": "172.64.158.0/24",
-      "segment_score": 0.25,
-      "colo_drift": 0,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "2606:4700:4700::ed4e:5485",
-      "port": 2087,
-      "colo": "LAX",
-      "score": 55.99,
-      "success_rate": 1.0,
-      "connect_ms": 453.0,
-      "jitter_ms": 17.44,
-      "speed_mbps": 3.732,
+      "connect_ms": 203.0,
+      "jitter_ms": 20.01,
+      "speed_mbps": 5.958,
       "source": "community:cfnew_catalog",
       "endpoint_ok": true,
       "carriers": {
         "CU": {
-          "ok": 6,
-          "total": 6,
-          "rtt_ms": 273.0,
-          "colo": "LAX",
-          "asn": 4837
-        },
-        "CT": {
-          "ok": 3,
-          "total": 3,
-          "rtt_ms": 75.0,
-          "colo": "SIN",
-          "asn": 4134
-        },
-        "CM": {
-          "ok": 1,
-          "total": 1,
-          "rtt_ms": 61.0,
-          "colo": "TPE",
-          "asn": 56041
-        }
-      },
-      "china_rtt_ms": 75.0,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 484.0,
-      "loss_rate": 0.0,
-      "streak": 0,
-      "segment": "2606:4700:4700::/64",
-      "segment_score": 0.25,
-      "colo_drift": 0,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "104.21.90.119",
-      "port": 443,
-      "colo": "LAX",
-      "score": 53.84,
-      "success_rate": 1.0,
-      "connect_ms": 422.0,
-      "jitter_ms": 77.51,
-      "speed_mbps": 6.157,
-      "source": "community:cfnew_catalog",
-      "endpoint_ok": true,
-      "carriers": {
-        "CU": {
-          "ok": 4,
-          "total": 4,
-          "rtt_ms": 252.0,
-          "colo": "LAX",
+          "ok": 5,
+          "total": 5,
+          "rtt_ms": 244.0,
+          "colo": "SJC",
           "asn": 4837
         },
         "CT": {
           "ok": 5,
           "total": 5,
-          "rtt_ms": 257.0,
-          "colo": "AMS",
-          "asn": 4134
-        },
-        "CM": {
-          "ok": 2,
-          "total": 2,
-          "rtt_ms": 39.0,
-          "colo": "HKG",
-          "asn": 56041
-        }
-      },
-      "china_rtt_ms": 252.0,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 610.0,
-      "loss_rate": 0.0,
-      "streak": 0,
-      "segment": "104.21.90.0/24",
-      "segment_score": 0.25,
-      "colo_drift": 0,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "8.6.112.29",
-      "port": 2087,
-      "colo": "LAX",
-      "score": 53.72,
-      "success_rate": 1.0,
-      "connect_ms": 500.0,
-      "jitter_ms": 104.77,
-      "speed_mbps": 3.208,
-      "source": "bgp_ris",
-      "endpoint_ok": true,
-      "carriers": {},
-      "china_rtt_ms": null,
-      "ports_alive": [
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 703.0,
-      "loss_rate": 0.0,
-      "streak": 7,
-      "segment": "8.6.112.0/24",
-      "segment_score": 0.25,
-      "colo_drift": 1,
-      "port_redundancy": 5
-    },
-    {
-      "ip": "2a06:98c1:3121:c677:c614:7606:cec1:f722",
-      "port": 8443,
-      "colo": "LAX",
-      "score": 52.05,
-      "success_rate": 1.0,
-      "connect_ms": 468.0,
-      "jitter_ms": 23.04,
-      "speed_mbps": 3.381,
-      "source": "community:bestcfip_v6",
-      "endpoint_ok": true,
-      "carriers": {},
-      "china_rtt_ms": null,
-      "ports_alive": [
-        443,
-        2053,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 500.0,
-      "loss_rate": 0.0,
-      "streak": 1,
-      "segment": "2a06:98c1:3121:c677::/64",
-      "segment_score": 0.25,
-      "colo_drift": 1,
-      "port_redundancy": 5
-    },
-    {
-      "ip": "2606:4700:3036::b282:41be:a232",
-      "port": 2087,
-      "colo": "LAX",
-      "score": 50.8,
-      "success_rate": 1.0,
-      "connect_ms": 485.0,
-      "jitter_ms": 11.63,
-      "speed_mbps": 5.346,
-      "source": "seed_subnet_expansion",
-      "endpoint_ok": true,
-      "carriers": {},
-      "china_rtt_ms": null,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 516.0,
-      "loss_rate": 0.0,
-      "streak": 0,
-      "segment": "2606:4700:3036::/64",
-      "segment_score": 1.0,
-      "colo_drift": 0,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "2606:4700:3036::da38:fe1a:6687",
-      "port": 2083,
-      "colo": "LAX",
-      "score": 48.01,
-      "success_rate": 1.0,
-      "connect_ms": 469.0,
-      "jitter_ms": 29.46,
-      "speed_mbps": 3.99,
-      "source": "seed_subnet_expansion",
-      "endpoint_ok": true,
-      "carriers": {},
-      "china_rtt_ms": null,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 531.0,
-      "loss_rate": 0.0,
-      "streak": 0,
-      "segment": "2606:4700:3036::/64",
-      "segment_score": 1.0,
-      "colo_drift": 0,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "2606:4700:3036::6cde:1e00:23ea",
-      "port": 443,
-      "colo": "LAX",
-      "score": 47.77,
-      "success_rate": 1.0,
-      "connect_ms": 454.0,
-      "jitter_ms": 33.45,
-      "speed_mbps": 3.125,
-      "source": "seed_subnet_expansion",
-      "endpoint_ok": true,
-      "carriers": {},
-      "china_rtt_ms": null,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 469.0,
-      "loss_rate": 0.0,
-      "streak": 0,
-      "segment": "2606:4700:3036::/64",
-      "segment_score": 1.0,
-      "colo_drift": 0,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "172.64.154.50",
-      "port": 8443,
-      "colo": "LAX",
-      "score": 46.84,
-      "success_rate": 1.0,
-      "connect_ms": 469.0,
-      "jitter_ms": 13.9,
-      "speed_mbps": 3.435,
-      "source": "community:wetest_v4",
-      "endpoint_ok": true,
-      "carriers": {},
-      "china_rtt_ms": null,
-      "ports_alive": [
-        443,
-        2053,
-        2083,
-        2087,
-        2096,
-        8443
-      ],
-      "p95_ms": 484.0,
-      "loss_rate": 0.0,
-      "streak": 0,
-      "segment": "172.64.154.0/24",
-      "segment_score": 0.25,
-      "colo_drift": 0,
-      "port_redundancy": 6
-    },
-    {
-      "ip": "104.18.233.22",
-      "port": 2096,
-      "colo": "LAX",
-      "score": 46.83,
-      "success_rate": 1.0,
-      "connect_ms": 422.0,
-      "jitter_ms": 76.78,
-      "speed_mbps": 3.013,
-      "source": "community:wetest_v4",
-      "endpoint_ok": true,
-      "carriers": {
-        "CU": {
-          "ok": 4,
-          "total": 4,
-          "rtt_ms": 285.5,
-          "colo": "LAX",
-          "asn": 4837
-        },
-        "CT": {
-          "ok": 5,
-          "total": 5,
-          "rtt_ms": 172.0,
+          "rtt_ms": 167.0,
           "colo": "SJC",
           "asn": 4134
         },
         "CM": {
           "ok": 2,
           "total": 2,
-          "rtt_ms": 191.0,
-          "colo": "LAX",
-          "asn": 56041
+          "rtt_ms": 654.5,
+          "colo": "HKG",
+          "asn": 56048
         }
       },
-      "china_rtt_ms": 191.0,
+      "china_rtt_ms": 244.0,
       "ports_alive": [
         443,
         2053,
@@ -846,24 +190,126 @@
         2096,
         8443
       ],
-      "p95_ms": 594.0,
+      "p95_ms": 234.0,
       "loss_rate": 0.0,
       "streak": 0,
-      "segment": "104.18.233.0/24",
-      "segment_score": 0.25,
+      "segment": "104.17.149.0/24",
+      "segment_score": 1.0,
       "colo_drift": 0,
       "port_redundancy": 6
     },
     {
-      "ip": "2606:4700:4402::6dab:4674",
-      "port": 443,
+      "ip": "104.18.55.64",
+      "port": 2096,
       "colo": "LAX",
-      "score": 39.68,
+      "score": 57.54,
       "success_rate": 1.0,
-      "connect_ms": 468.0,
-      "jitter_ms": 109.28,
-      "speed_mbps": 3.098,
-      "source": "community:wetest_v6",
+      "connect_ms": 219.0,
+      "jitter_ms": 23.08,
+      "speed_mbps": 4.936,
+      "source": "near_range",
+      "endpoint_ok": true,
+      "carriers": {
+        "CU": {
+          "ok": 5,
+          "total": 5,
+          "rtt_ms": 238.0,
+          "colo": "LAX",
+          "asn": 4837
+        },
+        "CT": {
+          "ok": 5,
+          "total": 5,
+          "rtt_ms": 1175.0,
+          "colo": "LAX",
+          "asn": 4134
+        },
+        "CM": {
+          "ok": 2,
+          "total": 2,
+          "rtt_ms": 199.5,
+          "colo": "SJC",
+          "asn": 56048
+        }
+      },
+      "china_rtt_ms": 238.0,
+      "ports_alive": [
+        443,
+        2053,
+        2083,
+        2087,
+        2096,
+        8443
+      ],
+      "p95_ms": 235.0,
+      "loss_rate": 0.0,
+      "streak": 0,
+      "segment": "104.18.55.0/24",
+      "segment_score": 1.0,
+      "colo_drift": 0,
+      "port_redundancy": 6
+    },
+    {
+      "ip": "104.24.145.66",
+      "port": 8443,
+      "colo": "LAX",
+      "score": 54.59,
+      "success_rate": 1.0,
+      "connect_ms": 250.0,
+      "jitter_ms": 23.22,
+      "speed_mbps": 3.629,
+      "source": "near_range",
+      "endpoint_ok": true,
+      "carriers": {
+        "CU": {
+          "ok": 5,
+          "total": 5,
+          "rtt_ms": 299.0,
+          "colo": "LAX",
+          "asn": 4837
+        },
+        "CT": {
+          "ok": 5,
+          "total": 5,
+          "rtt_ms": 210.0,
+          "colo": "FRA",
+          "asn": 4134
+        },
+        "CM": {
+          "ok": 2,
+          "total": 2,
+          "rtt_ms": 185.0,
+          "colo": "LAX",
+          "asn": 56048
+        }
+      },
+      "china_rtt_ms": 210.0,
+      "ports_alive": [
+        443,
+        2053,
+        2083,
+        2087,
+        2096,
+        8443
+      ],
+      "p95_ms": 281.0,
+      "loss_rate": 0.0,
+      "streak": 0,
+      "segment": "104.24.145.0/24",
+      "segment_score": 1.0,
+      "colo_drift": 0,
+      "port_redundancy": 6
+    },
+    {
+      "ip": "162.159.137.89",
+      "port": 8443,
+      "colo": "HKG",
+      "score": 50.81,
+      "success_rate": 1.0,
+      "connect_ms": 203.0,
+      "jitter_ms": 10.99,
+      "speed_mbps": 3.091,
+      "source": "near_range",
       "endpoint_ok": true,
       "carriers": {},
       "china_rtt_ms": null,
@@ -875,11 +321,119 @@
         2096,
         8443
       ],
-      "p95_ms": 750.0,
+      "p95_ms": 219.0,
       "loss_rate": 0.0,
       "streak": 0,
-      "segment": "2606:4700:4402::/64",
-      "segment_score": 0.25,
+      "segment": "162.159.137.0/24",
+      "segment_score": 1.0,
+      "colo_drift": 0,
+      "port_redundancy": 6
+    },
+    {
+      "ip": "104.16.240.75",
+      "port": 2083,
+      "colo": "LAX",
+      "score": 47.74,
+      "success_rate": 0.833,
+      "connect_ms": 219.0,
+      "jitter_ms": 40.66,
+      "speed_mbps": 4.183,
+      "source": "near_range",
+      "endpoint_ok": true,
+      "carriers": {
+        "CU": {
+          "ok": 5,
+          "total": 5,
+          "rtt_ms": 229.0,
+          "colo": "LAX",
+          "asn": 4837
+        },
+        "CT": {
+          "ok": 5,
+          "total": 5,
+          "rtt_ms": 175.0,
+          "colo": "SJC",
+          "asn": 4134
+        },
+        "CM": {
+          "ok": 2,
+          "total": 2,
+          "rtt_ms": 109.5,
+          "colo": "HKG",
+          "asn": 56048
+        }
+      },
+      "china_rtt_ms": 175.0,
+      "ports_alive": [
+        2053,
+        2083,
+        2087,
+        2096,
+        8443
+      ],
+      "p95_ms": 312.0,
+      "loss_rate": 0.167,
+      "streak": 0,
+      "segment": "104.16.240.0/24",
+      "segment_score": 1.0,
+      "colo_drift": 0,
+      "port_redundancy": 5
+    },
+    {
+      "ip": "104.19.159.18",
+      "port": 2087,
+      "colo": "LAX",
+      "score": 47.73,
+      "success_rate": 1.0,
+      "connect_ms": 234.0,
+      "jitter_ms": 38.07,
+      "speed_mbps": 3.411,
+      "source": "near_range",
+      "endpoint_ok": true,
+      "carriers": {},
+      "china_rtt_ms": null,
+      "ports_alive": [
+        443,
+        2053,
+        2083,
+        2087,
+        2096,
+        8443
+      ],
+      "p95_ms": 313.0,
+      "loss_rate": 0.0,
+      "streak": 0,
+      "segment": "104.19.159.0/24",
+      "segment_score": 1.0,
+      "colo_drift": 0,
+      "port_redundancy": 6
+    },
+    {
+      "ip": "104.18.40.77",
+      "port": 2087,
+      "colo": "LAX",
+      "score": 39.98,
+      "success_rate": 0.833,
+      "connect_ms": 235.0,
+      "jitter_ms": 44.43,
+      "speed_mbps": 3.376,
+      "source": "community:cfnew_catalog",
+      "endpoint_ok": true,
+      "carriers": {},
+      "china_rtt_ms": null,
+      "ports_alive": [
+        443,
+        2053,
+        2083,
+        2087,
+        2096,
+        8443
+      ],
+      "p95_ms": 297.0,
+      "loss_rate": 0.167,
+      "streak": 0,
+      "segment": "104.18.40.0/24",
+      "segment_score": 1.0,
       "colo_drift": 0,
       "port_redundancy": 6
     }
