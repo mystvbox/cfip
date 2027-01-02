@@ -116,6 +116,22 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
         )
         max_rtt = auto
     speed_min = float((config.get("probe") or {}).get("speed_min_mbps") or 0)
+    # 速度门槛同样要自适应（与上面 RTT 门槛同一套逻辑）：门槛是按「正常链路」
+    # 定的，一旦这条出口整体绕远（如联通 IPv6 落 LAX，整轮测速只有 1~3Mbps），
+    # 瓶颈在链路而不是单个地址，固定门槛会把测过速的候选全部误杀。
+    # 检测到「本轮最快的测速地址都够不到门槛」就按比例放宽并告警。
+    # 注意：speed_mbps 为 None 表示「没进 L4 top_n、没测速」，不参与门槛也不参与比较。
+    tested_speeds = [
+        float(c["speed_mbps"]) for c in candidates
+        if c.get("speed_mbps") is not None
+    ]
+    if speed_min and tested_speeds and max(tested_speeds) < speed_min:
+        auto = max(tested_speeds) * 0.6
+        log.warn(
+            f"速度门槛 {speed_min:.1f}Mbps 比本轮最快测速还高（最快 {max(tested_speeds):.1f}Mbps），"
+            f"说明瓶颈在链路而不是地址，门槛自动放宽到 {auto:.1f}Mbps"
+        )
+        speed_min = auto
     w_base = w_success + w_latency + w_speed + w_history
     delta_per_norm = float(w.get("china_delta_per_norm", 15.0))
     china_neutral = float(w.get("china_neutral", 0.35))
@@ -141,19 +157,25 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
             continue
         # 速度只做门槛：低于门槛的不要，但不拿它当排序主力 ——
         # 「高带宽远距离 POP」正是把榜单带偏的头号陷阱。
-        if speed_min and float(c.get("speed_mbps") or 0) < speed_min:
+        # 注意：speed_mbps 为 None 表示「没进 L4 top_n、没测速」，不参与门槛。
+        if speed_min and c.get("speed_mbps") is not None and float(c["speed_mbps"]) < speed_min:
             dropped_speed += 1
             continue
         lat = latency_norm(c.get("connect_ms"))
-        spd = speed_norm(c.get("speed_mbps"))
+        spd = speed_norm(c.get("speed_mbps")) if c.get("speed_mbps") is not None else None
         hist = history_factor(c["ip"], history)
         base_sum = (
             w_success * float(c.get("success_rate", 0))
             + w_latency * lat
-            + w_speed * spd
             + w_history * hist
         )
-        raw = 100.0 * base_sum / w_base if w_base > 0 else 0.0
+        w_used = w_base
+        if spd is not None:
+            base_sum += w_speed * spd
+        else:
+            # 没测速的不奖不罚：从分母里拿掉速度项
+            w_used -= w_speed
+        raw = 100.0 * base_sum / w_used if w_used > 0 else 0.0
 
         # 目标边缘节点定向：想落 HKG/NRT 的用户，让这些 colo 的地址优先
         preferred_colos = set((config.get("targets") or {}).get("preferred_colos") or [])
@@ -193,7 +215,7 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
         out = dict(c)
         out["score"] = round(score, 2)
         out["latency_norm"] = round(lat, 3)
-        out["speed_norm"] = round(spd, 3)
+        out["speed_norm"] = round(spd, 3) if spd is not None else None
         out["history_factor"] = round(hist, 3)
         out["china_norm"] = round(china, 3) if china is not None else None
         out["segment"] = segment_of(c["ip"])
@@ -210,7 +232,9 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
     scored.sort(key=lambda x: (
         -x["score"], -int(bool(x.get("china_verified"))), x.get("connect_ms") or 9999
     ))
-    log.info(f"scored {len(scored)}/{len(candidates)}（RTT 超门槛 {dropped_rtt}、速度不足 {dropped_speed}）")
+    untested = sum(1 for c in candidates if c.get("speed_mbps") is None)
+    log.info(f"scored {len(scored)}/{len(candidates)}（RTT 超门槛 {dropped_rtt}、"
+             f"速度不足 {dropped_speed}、未测速 {untested}）")
     return scored
 
 

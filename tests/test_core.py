@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from cfopt import china, publish, sampler, score, sources  # noqa: E402
+from cfopt import china, probe, publish, sampler, score, sources  # noqa: E402
 
 
 class TestSources(unittest.TestCase):
@@ -224,6 +224,36 @@ class TestScore(unittest.TestCase):
         self.assertTrue(out, "最快 200ms 高于门槛 150ms 时，应自动放宽而不是零合格")
         self.assertEqual(len(out), 5)
 
+    def test_untested_speed_is_neutral_not_zero(self):
+        """没进 L4 top_n 的候选（speed_mbps=None）不能被速度门槛误杀 ——
+        这是实测一轮 300 候选、206 存活却 0 合格的根因。"""
+        cfg = self._config()
+        cfg["probe"]["speed_min_mbps"] = 3.0
+        base = {"colo": "HKG", "success_rate": 0.9, "jitter_ms": 1.0, "connect_ms": 40}
+        cands = [
+            dict(base, ip="1.1.1.1", speed_mbps=None),   # 没测速 → 必须保留
+            dict(base, ip="2.2.2.2", speed_mbps=0.5),    # 测过且慢 → 挡
+            dict(base, ip="3.3.3.3", speed_mbps=10),     # 测过且快 → 留
+        ]
+        out = score.score_all(cands, cfg, {"ips": {}})
+        ips = [c["ip"] for c in out]
+        self.assertIn("1.1.1.1", ips, "未测速者按中性处理，不得被速度门槛误杀")
+        self.assertNotIn("2.2.2.2", ips)
+        self.assertIn("3.3.3.3", ips)
+        by = {c["ip"]: c for c in out}
+        self.assertIsNone(by["1.1.1.1"]["speed_norm"], "未测速者不写 speed_norm")
+
+    def test_speed_gate_adapts_on_slow_link(self):
+        """整轮测速都低于门槛（链路绕远）时，速度门槛应自适应放宽而不是零合格。"""
+        cfg = self._config()
+        cfg["probe"]["speed_min_mbps"] = 3.0
+        base = {"colo": "LAX", "success_rate": 0.9, "jitter_ms": 1.0, "connect_ms": 400}
+        cands = [dict(base, ip=f"10.0.0.{i}", speed_mbps=s)
+                 for i, s in enumerate([2.5, 1.8, 0.9], 1)]
+        out = score.score_all(cands, cfg, {"ips": {}})
+        # 最快 2.5Mbps < 3.0 门槛 → 放宽到 1.5：2.5 与 1.8 留下，0.9 仍被挡
+        self.assertEqual([c["ip"] for c in out], ["10.0.0.1", "10.0.0.2"])
+
     def test_carrier_buckets(self):
         scored = [
             {"ip": "1.1.1.1", "carrier_qualified": ["CM", "CU"],
@@ -234,6 +264,40 @@ class TestScore(unittest.TestCase):
         self.assertEqual(len(buckets["CM"]), 1)
         self.assertEqual(len(buckets["CU"]), 1)
         self.assertEqual(len(buckets["CT"]), 1)
+
+
+class TestSpeedMarking(unittest.IsolatedAsyncioTestCase):
+    async def test_untested_marked_none_not_zero(self):
+        """L4 只测 top_n：未测者必须记 None（没测），而不是 0.0（测了测速为零）。"""
+        orig = probe.speed_probe
+
+        async def fake_speed(ip, port, sni, timeout, ctx, ua, nbytes, streams=4):
+            return {"speed_mbps": 5.0, "bytes": 1, "streams": streams, "error": ""}
+
+        probe.speed_probe = fake_speed
+        try:
+            cfg = {
+                "identity": {"user_agent": "test"},
+                "probe": {
+                    "concurrency": 4,
+                    "timeout_seconds": 3.0,
+                    "speed_test": {"enabled": True, "top_n": 2, "rounds": 1,
+                                   "bytes": 262144, "streams": 4},
+                },
+            }
+            cands = [{"ip": f"10.0.0.{i}", "port": 443, "success_rate": 1.0,
+                      "connect_ms": 10 * i} for i in range(1, 6)]
+            out = await probe.run_speed(cands, cfg)
+        finally:
+            probe.speed_probe = orig
+        tested = [c for c in out if c.get("speed_tested")]
+        untested = [c for c in out if not c.get("speed_tested")]
+        self.assertEqual(len(tested), 2, "top_n=2 只测 2 个")
+        self.assertEqual(len(untested), 3)
+        for c in untested:
+            self.assertIsNone(c["speed_mbps"], f"{c['ip']} 未测速必须记 None 而非 0.0")
+        for c in tested:
+            self.assertEqual(c["speed_mbps"], 5.0)
 
 
 class TestPublish(unittest.TestCase):
@@ -301,6 +365,26 @@ class TestPublish(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(tmp, "segment", "top2.txt")))
             seg_line = open(os.path.join(tmp, "segment", "top2.txt"), encoding="utf-8").readline()
             self.assertIn("/24", seg_line, "段分档备注应写清 /24")
+
+    def test_csv_speed_is_mbs_not_mbps(self):
+        """CFST 兼容 CSV 的「下载速度」列单位是 MB/s：测速层产出 Mbps，必须 ÷8 换算，
+        未测速写空单元格而不是 0.00。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            scored = [
+                {"ip": "104.16.0.1", "port": 443, "colo": "HKG", "score": 90,
+                 "rounds": 3, "success_count": 3, "connect_ms": 30.0, "speed_mbps": 12.3,
+                 "carrier_qualified": [], "carriers": {}},
+                {"ip": "104.16.0.2", "port": 443, "colo": "HKG", "score": 80,
+                 "rounds": 3, "success_count": 3, "connect_ms": 40.0, "speed_mbps": None,
+                 "carrier_qualified": [], "carriers": {}},
+            ]
+            publish.build_tree(scored, {"HKG": scored}, {"CM": [], "CU": [], "CT": []},
+                               self._config(), {}, tmp)
+            lines = open(os.path.join(tmp, "speedtest.csv"), encoding="utf-8").read().strip().split("\n")
+            row1 = lines[1].split(",")
+            row2 = lines[2].split(",")
+            self.assertEqual(row1[5], "1.54", "12.3 Mbps 应换算成 1.54 MB/s")
+            self.assertEqual(row2[5], "", "未测速应写空单元格")
 
     def test_publish_atomic_and_state(self):
         import json as _json

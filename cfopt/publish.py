@@ -214,10 +214,13 @@ def build_tree(
             recv = int(item.get("success_count") or 0)
             loss = 0.0 if sent == 0 else round((sent - recv) / sent, 2)
             rtt = item.get("connect_ms")
+            mbps = item.get("speed_mbps")
             writer.writerow([
                 item["ip"], sent, recv, loss,
                 f"{rtt:.2f} ms" if rtt else "",
-                f"{item.get('speed_mbps') or 0:.2f}",
+                # CFST 该列单位是 MB/s，测速层产出的是 Mbps，必须换算（差 8 倍）；
+                # 未测速（None）写空单元格而不是 0.00，避免被下游当成「速度为零」误判
+                f"{float(mbps) / 8.0:.2f}" if mbps else "",
                 item.get("colo") or "",
             ])
     made.append(csv_path)
@@ -245,7 +248,6 @@ def build_tree(
                 "endpoint_ok": it.get("endpoint_ok", False),
                 "carriers": it.get("carriers") or {},
                 "china_rtt_ms": it.get("china_rtt_ms"),
-                "port": it.get("port", 443),
                 "ports_alive": it.get("ports_alive") or [],
                 "p95_ms": it.get("p95_ms"),
                 "loss_rate": it.get("loss_rate"),

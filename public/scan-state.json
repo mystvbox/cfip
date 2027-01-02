@@ -1,8 +1,8 @@
 {
-  "last_success_epoch": 1798810256,
-  "last_success_iso": "2027-01-01T13:30:56+0000",
-  "published": 8,
-  "ipv4": 8,
+  "last_success_epoch": 1798856487,
+  "last_success_iso": "2027-01-02T10:21:27+0800",
+  "published": 215,
+  "ipv4": 215,
   "ipv6": 0,
   "china_verified": 0,
   "china_buckets": {
@@ -11,17 +11,17 @@
     "CT": 0
   },
   "stats": {
-    "candidates_ipv4": 60,
-    "candidates_ipv6": 30,
+    "candidates_ipv4": 300,
+    "candidates_ipv6": 0,
     "endpoint_probe": {
       "enabled": false
     },
     "egress": {
       "ok": true,
-      "ip": "52.154.19.178",
-      "loc": "US",
-      "colo": "MSP",
-      "overseas": true
+      "ip": "2408:824c:2c14:4e0:85d4:fc5c:17d5:59c",
+      "loc": "CN",
+      "colo": "LAX",
+      "overseas": false
     },
     "sources": {
       "official": {
@@ -45,17 +45,17 @@
         "providers": {
           "ipdb_bestcf": 10,
           "ipdb_bestproxy": 10,
-          "cmliu_pool": 4,
+          "cmliu_pool": "error: The read operation timed out",
           "bestcfip_v4": "error: HTTP Error 404: Not Found",
-          "bestcfip_v6": 41,
-          "cfnew_catalog": 129,
+          "bestcfip_v6": 40,
           "wetest_v4": 15,
-          "wetest_v6": 15
+          "wetest_v6": 0,
+          "cfnew_catalog": 129
         }
       }
     },
-    "survived_l1_l4": 15,
-    "published": 8,
-    "duration_seconds": 18.6
+    "survived_l1_l4": 215,
+    "published": 215,
+    "duration_seconds": 163.2
   }
 }

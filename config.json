@@ -62,7 +62,7 @@
   },
   "sampling": {
     "max_candidates_v4": 512,
-    "max_candidates_v6": 128,
+    "max_candidates_v6": 0,
     "per_official_range": 24,
     "per_bgp_prefix": 1,
     "history_neighborhood_size": 256,
@@ -72,7 +72,7 @@
     "segment_scan_per_net": 128
   },
   "probe": {
-    "concurrency": 40,
+    "concurrency": 12,
     "timeout_seconds": 3.0,
     "rounds": 6,
     "min_success_rate": 0.6,
@@ -93,7 +93,7 @@
       8443
     ],
     "port_matrix_timeout": 2.0,
-    "max_rtt_ms": 150,
+    "max_rtt_ms": 250,
     "speed_min_mbps": 3.0
   },
   "china_probe": {

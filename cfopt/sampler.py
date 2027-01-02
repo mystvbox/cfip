@@ -255,6 +255,9 @@ def build(config: dict, raw: dict, limit: int | None = None) -> dict:
     # ---------- IPv6 单独走一套（不混池） ----------
     v6_cands: dict[str, dict] = {}
     v6_budget = budget_v6
+    if v6_budget <= 0:
+        # 明确关掉 IPv6（例如联通 v6 绕 LAX 时）就直接返回，省掉这半程开销
+        return {"v4": v4_list, "v6": []}
 
     def add6(ip: str, source: str, reason: str = "") -> None:
         if ip not in v6_cands and len(v6_cands) < v6_budget:

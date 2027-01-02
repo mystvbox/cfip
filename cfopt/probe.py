@@ -371,6 +371,8 @@ async def run_speed(candidates: list[dict], config: dict) -> list[dict]:
                 if r["speed_mbps"] > 0:
                     speeds.append(r["speed_mbps"])
         out = dict(cand)
+        out["speed_tested"] = True
+        # 两轮都拉不起来才是真的 0；只要有一轮量到速率就取中位数
         out["speed_mbps"] = round(statistics.median(speeds), 3) if speeds else 0.0
         return out
 
@@ -382,7 +384,12 @@ async def run_speed(candidates: list[dict], config: dict) -> list[dict]:
             out.append(merged)
         else:
             c2 = dict(cand)
-            c2["speed_mbps"] = 0.0
+            # 没进 L4 top_n 的候选是「没测」，不是「速度为 0」。
+            # 早先版本在这里记 0.0，评分层的速度门槛会把这批未测者全部误杀
+            # （实测一轮 300 候选：182 个未测全被记 0 → 整轮零合格）。
+            # 记 None 让评分层按「中性」处理：不奖不罚，也不挡。
+            c2["speed_mbps"] = None
+            c2["speed_tested"] = False
             out.append(c2)
     return out
 

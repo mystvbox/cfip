@@ -117,10 +117,12 @@ def main(argv: list[str] | None = None) -> int:
     print("\nTop 5:")
     for item in scored[:5]:
         car = ",".join(item.get("carrier_qualified") or []) or "-"
+        spd = item.get("speed_mbps")
+        spd_s = f"{float(spd) / 8.0:.2f}MB/s" if spd else "未测速"
         print(
             f"  {item['ip']}:{item.get('port', 443)}  score={item['score']}  "
             f"colo={item.get('colo')}  rtt={item.get('connect_ms')}ms  "
-            f"speed={item.get('speed_mbps')}MB/s  三网={car}  from={item.get('source')}"
+            f"speed={spd_s}  三网={car}  from={item.get('source')}"
         )
     return 0
 
