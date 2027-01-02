@@ -1,8 +1,8 @@
 {
   "identity": {
     "project": "CFIP-Forge",
-    "user_agent": "CFIP-Forge/1.0 (+https://github.com/OWNER/REPO)",
-    "publish_base": "https://raw.githubusercontent.com/OWNER/REPO/main/public"
+    "user_agent": "CFIP-Forge/1.0 (+https://github.com/mystvbox/cfip)",
+    "publish_base": "https://raw.githubusercontent.com/mystvbox/cfip/main/public"
   },
   "targets": {
     "trace_host": "www.cloudflare.com",

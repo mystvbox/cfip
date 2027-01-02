@@ -7,6 +7,38 @@
 
 ---
 
+## ⭐ 开箱即用订阅链接（本仓库已启用自动更新）
+
+下面链接直接可用，每 4 小时由 GitHub Actions 自动重扫并更新（Watchdog 每 15 分钟兜底补跑）：
+
+```text
+# 主订阅（IPv4 前 10 / 20 / 50 / 100 / 200 / 全量）
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top10.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top20.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top50.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top100.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top200.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/all.txt
+
+# 通用 base64 订阅体 / CFST 兼容 CSV
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/base64.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/speedtest.csv
+
+# 大陆三网分档（移动 / 联通 / 电信 / 双通 / 任一）
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/cm.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/cu.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/ct.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/cm-cu.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/all.txt
+
+# 结构化数据（看板 / 二次加工）
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/data.json
+```
+
+> 全部地址均已通过 L1~L4 漏斗 + L3 端到端验证（DNS-Pin 到候选 IP 访问本人的 Worker `m.mcfs.kdns.fr`，响应体必须等于 `hello`），不只是「能连 Cloudflare 边缘」。
+
+---
+
 ## 一、它解决了什么
 
 市面上的优选项目各自只做对了一半，这个项目把各家最强的部分拼在一起：
@@ -28,8 +60,8 @@
 ### 1. Fork 或克隆
 
 ```bash
-git clone https://github.com/<你的账号>/cfip-forge.git
-cd cfip-forge
+git clone https://github.com/mystvbox/cfip.git
+cd cfip
 ```
 
 ### 2. 打开 Actions 写权限（**必做，否则无法自动提交结果**）
@@ -52,45 +84,45 @@ cd cfip-forge
 
 ### 4. 拿到你的订阅地址
 
-把 `<USER>/<REPO>` 换成你自己的：
+把 `mystvbox/cfip` 换成你自己的：
 
 ```text
 # IPv4 前 10 / 20 / 50 / 100 / 200
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/ip/top10.txt
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/ip/top20.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top10.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/top20.txt
 
 # IPv6（自动加方括号，不会和 v4 混在一起）
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/ipv6/top10.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/ipv6/top10.txt
 
 # 全量
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/ip/all.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/ip/all.txt
 
 # 大陆三网分档（只有拿到真实大陆探针证据的地址才会进，按该运营商自己的 RTT 排序）
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/china/cm.txt      # 移动 cm-top10 / cm-top20
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/china/cu.txt      # 联通 cu-top10 / cu-top20
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/china/ct.txt      # 电信 ct-top10 / ct-top20
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/china/cm-cu.txt   # 移动+联通双通
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/china/all.txt     # 任一运营商合格
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/cm.txt      # 移动 cm-top10 / cm-top20
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/cu.txt      # 联通 cu-top10 / cu-top20
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/ct.txt      # 电信 ct-top10 / ct-top20
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/cm-cu.txt   # 移动+联通双通
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/china/all.txt     # 任一运营商合格
 
 # 按边缘节点取（每个 colo 前 3 个）
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/colo/HKG.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/colo/HKG.txt
 
 # 按端口分档（443 被 QoS 时换 2053/8443，见第七节）
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/port/443.txt
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/port/2053.txt
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/port/8443.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/port/443.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/port/2053.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/port/8443.txt
 
 # 段级分档（每个 /24 只取代表，整段路由健康的地址）
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/segment/top20.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/segment/top20.txt
 
 # 通用 base64 订阅体（任意客户端直接粘）
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/base64.txt
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/base64.txt
 
 # CFST 兼容 CSV（WorkerVless2sub 的 ADDCSV 可直接读）
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/speedtest.csv
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/speedtest.csv
 
 # 结构化数据（看板/二次加工）
-https://raw.githubusercontent.com/<USER>/<REPO>/main/public/data.json
+https://raw.githubusercontent.com/mystvbox/cfip/main/public/data.json
 ```
 
 直接填进 **edgetunnel**（`ADDAPI`）、**WorkerVless2sub**（`ADDAPI`/`ADDCSV`）、**cfnew-panel**（优选地址）都能吃。
@@ -315,7 +347,7 @@ python -m unittest discover -s tests -v   # 15 项单测
 ## 九、目录结构
 
 ```
-cfip-forge/
+cfip/
 ├── .github/workflows/
 │   ├── scan.yml            # 4h 定时 + 手动，跑测试→扫描→提交
 │   └── watchdog.yml        # 15min 检查过期，空闲则补跑
