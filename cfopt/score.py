@@ -109,7 +109,9 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
         if c.get("connect_ms") is not None and c.get("colo")
     )
     if max_rtt and conns_all and conns_all[0] > max_rtt:
-        auto = min(conns_all[0] * 1.5, 1200.0)
+        # 1.35 倍而不是 1.5：1.5 会把「客户端实测 900ms+」的尾部放进来，
+        # 榜单前排质量被拖垮；1.35 仍能保住链路整体绕远时的存活率。
+        auto = min(conns_all[0] * 1.35, 900.0)
         log.warn(
             f"RTT 门槛 {max_rtt:.0f}ms 比本轮最快地址还小（最快 {conns_all[0]:.0f}ms），"
             f"说明这条出口整体绕远，门槛自动放宽到 {auto:.0f}ms"
@@ -209,7 +211,10 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
         # 证据加成：有大陆真实探针背书的地址，可用性置信度高于"只在本机测过"的，
         # 给一个小额正分，避免"测出来中等"反而输给"从没测过"。
         bonus = float(w.get("china_evidence_bonus", 2.0)) if c.get("china_verified") else 0.0
-        score = max(0.0, raw - jitter_pen - tail_pen - loss_pen - drift_pen
+        # 未测速罚分：没进 L4 top_n 的地址速度完全未知，不能和实测过的平起平坐，
+        # 否则榜单前排被「只测过 RTT」的地址占据，用户端实际吞吐拉胯。
+        untested_pen = float(w.get("untested_penalty", 3.0)) if c.get("speed_mbps") is None else 0.0
+        score = max(0.0, raw - jitter_pen - tail_pen - loss_pen - drift_pen - untested_pen
                    + segment_bonus * seg_score + streak_bonus * streak_score
                    + port_bonus_w * port_score + bonus)
         out = dict(c)

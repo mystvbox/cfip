@@ -81,7 +81,7 @@
       "enabled": true,
       "rounds": 2,
       "bytes": 524288,
-      "top_n": 24,
+      "top_n": 48,
       "streams": 4
     },
     "ports": [
@@ -133,7 +133,9 @@
     "p95_penalty": 6.0,
     "streak_bonus": 4.0,
     "colo_drift_penalty": 5.0,
-    "port_redundancy_bonus": 3.0
+    "port_redundancy_bonus": 3.0,
+    "untested_penalty": 4.0,
+    "segment_cap": 3
   },
   "publish": {
     "remark": "CFIP-Forge",

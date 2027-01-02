@@ -75,6 +75,27 @@ def _split_family(items: list[dict]) -> tuple[list[dict], list[dict]]:
     return v4, v6
 
 
+def _cap_segments(items: list[dict], cap: int) -> list[dict]:
+    """每个网段最多保留 cap 条（v4 /24、v6 /48），避免单一网段霸榜。
+
+    v6 按 /64 太细（一个 /48 下 65536 个 /64 几乎等于不限），
+    所以 v6 单独按 /48 数；v4 沿用 /24。
+    """
+    counts: dict[tuple[str, str], int] = {}
+    out: list[dict] = []
+    for x in items:
+        addr = ipaddress.ip_address(x["ip"])
+        if addr.version == 6:
+            key = ("6", str(ipaddress.ip_network(f"{x['ip']}/48", strict=False)))
+        else:
+            key = ("4", x.get("segment") or _seg_of(x["ip"]))
+        if counts.get(key, 0) >= cap:
+            continue
+        counts[key] = counts.get(key, 0) + 1
+        out.append(x)
+    return out
+
+
 def _write_list(path: str, items: list[dict], tag_fn=None) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
@@ -198,6 +219,10 @@ def build_tree(
 ) -> list[str]:
     made: list[str] = []
     tops = [int(n) for n in (config["score"].get("publish_top") or [10, 20, 50, 100])]
+    seg_cap = int((config.get("score") or {}).get("segment_cap") or 3)
+    # 发布榜先做段去重：同一 /24（v6 为 /48）最多 3 条，防止单一网段霸榜；
+    # 三网档/端口档/段档仍走原始 scored，不受影响。
+    scored = _cap_segments(scored, seg_cap)
     v4, v6 = _split_family(scored)
 
     for family, items in (("ip", v4), ("ipv6", v6)):
