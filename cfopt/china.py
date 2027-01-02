@@ -76,11 +76,28 @@ def _request(path: str, token: str = "", method: str = "GET", body: dict | None 
         return json.loads(resp.read().decode())
 
 
+# 按运营商定向的探针 ASN：随机大陆探针里联通占比太低（实测 20 个探针仅 4 个联通），
+# 直接按 ASN 指定，每次测量锁定三网各若干探针，联通命中率从「碰运气」变成「必有」。
+CARRIER_PROBE_ASNS = {
+    "CU": [4837, 17621],   # 联通 169 骨干 + 联通宽带接入
+    "CT": [4134],          # 电信 Chinanet
+    "CM": [56048, 56041],  # 移动
+}
+
+
 def create_measurement(ip: str, probes: int, token: str, timeout: float = 15.0) -> str:
+    per_carrier = max(2, probes // 4)
+    locations = [
+        {"country": "CN", "asn": asn, "limit": per_carrier}
+        for asn_list in CARRIER_PROBE_ASNS.values()
+        for asn in asn_list
+    ]
+    # 剩余名额用通用大陆探针兜底（覆盖没列入的联通/移动子 ASN）
+    locations.append({"country": "CN", "limit": max(2, probes - per_carrier * 5)})
     body = {
         "type": "http",
         "target": ip,
-        "locations": [{"country": "CN", "limit": probes}],
+        "locations": locations,
         "measurementOptions": {
             "protocol": "HTTPS",
             "port": 443,
@@ -240,6 +257,8 @@ def probe_china(candidates: list[dict], config: dict) -> list[dict]:
     token = os.environ.get(str(cfg.get("token_env") or "GLOBALPING_TOKEN"), "").strip()
     if not token:
         log.warn("L5 无 GLOBALPING_TOKEN，匿名额度很小，仅验证极少量地址")
+        # 匿名额度约每小时 10 次测量：预算过大只会白白吃 429 重试，宁可少测几个测准
+        budget = min(budget, 12)
 
     targets = pick_targets(candidates, budget, str(cfg.get("target_selection") or "diverse"))
     targeted = {c["ip"] for c in targets}
