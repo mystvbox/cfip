@@ -208,6 +208,20 @@ def score_all(candidates: list[dict], config: dict, history: dict) -> list[dict]
         if c.get("china_verified") and c.get("china_rtt_ms"):
             china = latency_norm(float(c["china_rtt_ms"]))
             raw += delta_per_norm * (china - china_neutral)
+            # 联通专属信号（本项目终极目标 = 联通本地可用）：CU 延迟直接进主分，
+            # 而不是只靠三网中位数的 china_rtt。CU < 200ms 给满分线性加成，
+            # CU 落近 POP（HKG/NRT/SIN）再加分，落远 POP（LAX/SJC）扣分。
+            cu = (c.get("carriers") or {}).get("CU") or {}
+            if cu.get("rtt_ms"):
+                cu_rtt = float(cu["rtt_ms"])
+                cu_norm = max(0.0, 1.0 - cu_rtt / float(w.get("cu_neutral", 200.0)))
+                raw += float(w.get("cu_delta_per_norm", 25.0)) * cu_norm
+                raw += float(w.get("cu_bonus", 8.0)) if c.get("china_verified") else 0.0
+                cu_colo = str(cu.get("colo") or "").upper()
+                if cu_colo in set(w.get("cu_near_colos") or []):
+                    raw += float(w.get("china_colo_bonus", 6.0))
+                elif cu_colo in set(w.get("far_colos") or []):
+                    raw -= float(w.get("cu_far_penalty", 6.0))
             # 大陆探针看到的落地 POP：近 POP（HKG/NRT/SIN）加分，远 POP（LAX/SJC）减分。
             # 本地出口看不到这个维度，Globalping 的 trace body 里有 colo=。
             near = set(w.get("near_colos") or [])

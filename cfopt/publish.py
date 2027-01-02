@@ -131,7 +131,7 @@ def build_index(
 
     rows: list[tuple[str, str, int]] = []  # (label, url, count)
     # 只出全量档：all 文件本身已按排名排序，topN 只是截断，不再单列
-    for carrier, cn in (("CM", "移动"), ("CU", "联通"), ("CT", "电信")):
+    for carrier, cn in (("CU", "联通"), ("CM", "移动"), ("CT", "电信")):
         rows.append((f"{cn} · 全量", f"{base}/china/{carrier.lower()}.txt",
                      len(carriers.get(carrier) or [])))
     rows.append(("移动+联通双通 · 全量", f"{base}/china/cm-cu.txt", len(dual)))
