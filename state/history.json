@@ -37,13 +37,21 @@
       "speed_mbps": 3.885
     },
     "173.245.49.171": {
-      "seen_count": 1,
-      "last_seen": 1798806582.2815373,
-      "last_score": 60.55,
+      "seen_count": 2,
+      "last_seen": 1798839722.9299715,
+      "last_score": 92.48,
       "family": 4,
-      "colo": "SLC",
-      "connect_ms": 69.71,
-      "speed_mbps": 3.789
+      "colo": "IAD",
+      "connect_ms": 15.93,
+      "speed_mbps": 5.832,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 18.09,
+      "loss_rate": 0.0
     },
     "103.21.244.197": {
       "seen_count": 2,
@@ -625,13 +633,21 @@
       "speed_mbps": 6.001
     },
     "173.245.49.36": {
-      "seen_count": 1,
-      "last_seen": 1798806922.499529,
-      "last_score": 49.53,
+      "seen_count": 2,
+      "last_seen": 1798839722.9299715,
+      "last_score": 91.36,
       "family": 4,
-      "colo": "SLC",
-      "connect_ms": 273.51,
-      "speed_mbps": 3.761
+      "colo": "IAD",
+      "connect_ms": 15.57,
+      "speed_mbps": 4.497,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 20.49,
+      "loss_rate": 0.0
     },
     "173.245.49.132": {
       "seen_count": 9,
@@ -657,13 +673,21 @@
       "speed_mbps": 0.0
     },
     "173.245.49.10": {
-      "seen_count": 5,
-      "last_seen": 1798807278.0975313,
-      "last_score": 59.8,
+      "seen_count": 6,
+      "last_seen": 1798812885.8092794,
+      "last_score": 94.41,
       "family": 4,
-      "colo": "SLC",
-      "connect_ms": 252.55,
-      "speed_mbps": 3.792
+      "colo": "MSP",
+      "connect_ms": 17.59,
+      "speed_mbps": 3.171,
+      "streak": 1,
+      "colos": {
+        "MSP": 1
+      },
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 20.12,
+      "loss_rate": 0.0
     },
     "173.245.49.32": {
       "seen_count": 7,
@@ -1127,6 +1151,7 @@
       }
     },
     "173.245.49.99": {
+<<<<<<< HEAD
       "seen_count": 5,
       "streak": 1,
       "last_seen": 1798856487.6474342,
@@ -1141,6 +1166,23 @@
       "loss_rate": 0.0,
       "colos": {
         "LAX": 1
+=======
+      "seen_count": 6,
+      "streak": 2,
+      "last_seen": 1798839722.9299715,
+      "last_score": 99.44,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 15.38,
+      "speed_mbps": 4.274,
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 17.99,
+      "loss_rate": 0.0,
+      "colos": {
+        "SEA": 1,
+        "IAD": 1
+>>>>>>> origin/main
       }
     },
     "173.245.59.68": {
@@ -1709,6 +1751,7 @@
         "SLC": 1
       }
     },
+<<<<<<< HEAD
     "103.21.244.92": {
       "seen_count": 2,
       "streak": 1,
@@ -4313,12 +4356,119 @@
       "port": 8443,
       "segment": "173.245.49.0/24",
       "p95_ms": 375.0,
+=======
+    "173.245.49.124": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "MSP": 1
+      },
+      "last_seen": 1798812885.8092794,
+      "last_score": 87.97,
+      "family": 4,
+      "colo": "MSP",
+      "connect_ms": 16.94,
+      "speed_mbps": 3.351,
+      "port": 2053,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 18.16,
+      "loss_rate": 0.0
+    },
+    "173.245.49.177": {
+      "seen_count": 2,
+      "streak": 2,
+      "colos": {
+        "MSP": 1,
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 93.88,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.56,
+      "speed_mbps": 5.744,
+      "port": 8443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 25.37,
+      "loss_rate": 0.0
+    },
+    "173.245.49.204": {
+      "seen_count": 3,
+      "streak": 3,
+      "colos": {
+        "MSP": 1,
+        "SEA": 1,
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 93.73,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.14,
+      "speed_mbps": 5.29,
+      "port": 2083,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 20.83,
+      "loss_rate": 0.0
+    },
+    "173.245.49.158": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "MSP": 1
+      },
+      "last_seen": 1798812885.8092794,
+      "last_score": 85.37,
+      "family": 4,
+      "colo": "MSP",
+      "connect_ms": 17.51,
+      "speed_mbps": 4.356,
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 25.66,
+      "loss_rate": 0.0
+    },
+    "173.245.49.9": {
+      "seen_count": 2,
+      "streak": 2,
+      "colos": {
+        "MSP": 1,
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 93.63,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.33,
+      "speed_mbps": 4.9,
+      "port": 443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 23.35,
+      "loss_rate": 0.0
+    },
+    "173.245.49.126": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "MSP": 1
+      },
+      "last_seen": 1798812885.8092794,
+      "last_score": 80.63,
+      "family": 4,
+      "colo": "MSP",
+      "connect_ms": 17.57,
+      "speed_mbps": 3.751,
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 71.66,
+>>>>>>> origin/main
       "loss_rate": 0.0
     },
     "173.245.49.85": {
       "seen_count": 1,
       "streak": 1,
       "colos": {
+<<<<<<< HEAD
         "LAX": 1
       },
       "last_seen": 1798856487.6474342,
@@ -4466,6 +4616,584 @@
       "port": 2053,
       "segment": "173.245.59.0/24",
       "p95_ms": 859.0,
+=======
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 89.57,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.58,
+      "speed_mbps": 7.194,
+      "port": 2083,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 16.87,
+      "loss_rate": 0.0
+    },
+    "173.245.49.127": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 89.29,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.28,
+      "speed_mbps": 7.94,
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 20.06,
+      "loss_rate": 0.0
+    },
+    "173.245.49.30": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 89.18,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.45,
+      "speed_mbps": 7.347,
+      "port": 443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 19.48,
+      "loss_rate": 0.0
+    },
+    "173.245.49.225": {
+      "seen_count": 2,
+      "streak": 2,
+      "colos": {
+        "SEA": 1,
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 95.7,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.77,
+      "speed_mbps": 5.54,
+      "port": 443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 24.12,
+      "loss_rate": 0.0
+    },
+    "173.245.49.175": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 88.52,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.66,
+      "speed_mbps": 4.061,
+      "port": 2087,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 18.14,
+      "loss_rate": 0.0
+    },
+    "173.245.49.106": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 87.61,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.35,
+      "speed_mbps": 3.692,
+      "port": 8443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 24.16,
+      "loss_rate": 0.0
+    },
+    "173.245.49.254": {
+      "seen_count": 2,
+      "streak": 2,
+      "colos": {
+        "SEA": 1,
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 96.48,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 15.7,
+      "speed_mbps": 4.799,
+      "port": 2053,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 18.79,
+      "loss_rate": 0.0
+    },
+    "173.245.49.164": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 87.17,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 14.72,
+      "speed_mbps": 5.146,
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 17.05,
+      "loss_rate": 0.0
+    },
+    "173.245.49.215": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 86.77,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.07,
+      "speed_mbps": 3.585,
+      "port": 2087,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 16.31,
+      "loss_rate": 0.0
+    },
+    "173.245.49.87": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 86.67,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 14.24,
+      "speed_mbps": 4.313,
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 20.39,
+      "loss_rate": 0.0
+    },
+    "173.245.49.48": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 86.56,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.19,
+      "speed_mbps": 3.864,
+      "port": 443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 18.39,
+      "loss_rate": 0.0
+    },
+    "173.245.49.56": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 86.32,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.58,
+      "speed_mbps": 4.718,
+      "port": 8443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 21.36,
+      "loss_rate": 0.0
+    },
+    "173.245.49.39": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 86.1,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.35,
+      "speed_mbps": 3.179,
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 20.44,
+      "loss_rate": 0.0
+    },
+    "173.245.49.31": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 85.8,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.49,
+      "speed_mbps": 7.374,
+      "port": 2053,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 31.43,
+      "loss_rate": 0.0
+    },
+    "173.245.49.240": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 84.08,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 14.97,
+      "speed_mbps": 4.42,
+      "port": 8443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 40.34,
+      "loss_rate": 0.0
+    },
+    "104.17.20.201": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 84.05,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 15.45,
+      "speed_mbps": 4.956,
+      "port": 2087,
+      "segment": "104.17.20.0/24",
+      "p95_ms": 16.91,
+      "loss_rate": 0.0
+    },
+    "8.6.112.147": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "SEA": 1
+      },
+      "last_seen": 1798837105.1676066,
+      "last_score": 83.86,
+      "family": 4,
+      "colo": "SEA",
+      "connect_ms": 14.34,
+      "speed_mbps": 3.718,
+      "port": 8443,
+      "segment": "8.6.112.0/24",
+      "p95_ms": 18.84,
+      "loss_rate": 0.0
+    },
+    "173.245.58.191": {
+      "seen_count": 2,
+      "streak": 2,
+      "colos": {
+        "SEA": 1,
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 90.04,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.52,
+      "speed_mbps": 6.735,
+      "port": 8443,
+      "segment": "173.245.58.0/24",
+      "p95_ms": 19.83,
+      "loss_rate": 0.0
+    },
+    "173.245.59.91": {
+      "seen_count": 2,
+      "streak": 2,
+      "colos": {
+        "SEA": 1,
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 95.29,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.43,
+      "speed_mbps": 4.497,
+      "port": 2087,
+      "segment": "173.245.59.0/24",
+      "p95_ms": 19.36,
+      "loss_rate": 0.0
+    },
+    "173.245.49.62": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 87.98,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.06,
+      "speed_mbps": 5.592,
+      "port": 2053,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 22.68,
+      "loss_rate": 0.0
+    },
+    "173.245.49.109": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 87.72,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.25,
+      "speed_mbps": 4.902,
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 22.81,
+      "loss_rate": 0.0
+    },
+    "173.245.49.64": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 87.71,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 15.95,
+      "speed_mbps": 5.255,
+      "port": 2083,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 24.59,
+      "loss_rate": 0.0
+    },
+    "173.245.49.231": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 87.16,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.65,
+      "speed_mbps": 6.227,
+      "port": 2096,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 32.12,
+      "loss_rate": 0.0
+    },
+    "173.245.49.27": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 86.89,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 15.82,
+      "speed_mbps": 3.742,
+      "port": 443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 28.26,
+      "loss_rate": 0.0
+    },
+    "173.245.49.103": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 86.61,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.5,
+      "speed_mbps": 5.312,
+      "port": 2053,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 18.49,
+      "loss_rate": 0.0
+    },
+    "173.245.49.88": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 86.3,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 15.39,
+      "speed_mbps": 4.698,
+      "port": 8443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 21.92,
+      "loss_rate": 0.0
+    },
+    "173.245.49.238": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 86.29,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.19,
+      "speed_mbps": 5.901,
+      "port": 2053,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 22.97,
+      "loss_rate": 0.0
+    },
+    "173.245.49.151": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 86.05,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 14.94,
+      "speed_mbps": 4.302,
+      "port": 2087,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 24.04,
+      "loss_rate": 0.0
+    },
+    "173.245.49.86": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 85.99,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.18,
+      "speed_mbps": 4.995,
+      "port": 443,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 23.51,
+      "loss_rate": 0.0
+    },
+    "173.245.49.214": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 85.52,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 15.65,
+      "speed_mbps": 4.095,
+      "port": 2087,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 26.48,
+      "loss_rate": 0.0
+    },
+    "173.245.49.170": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 85.21,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 15.03,
+      "speed_mbps": 4.714,
+      "port": 2053,
+      "segment": "173.245.49.0/24",
+      "p95_ms": 31.55,
+      "loss_rate": 0.0
+    },
+    "104.17.124.222": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 83.8,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 16.58,
+      "speed_mbps": 6.1,
+      "port": 2053,
+      "segment": "104.17.124.0/24",
+      "p95_ms": 18.55,
+      "loss_rate": 0.0
+    },
+    "173.245.58.96": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 82.4,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 14.99,
+      "speed_mbps": 4.71,
+      "port": 2087,
+      "segment": "173.245.58.0/24",
+      "p95_ms": 18.04,
+      "loss_rate": 0.0
+    },
+    "172.64.152.132": {
+      "seen_count": 1,
+      "streak": 1,
+      "colos": {
+        "IAD": 1
+      },
+      "last_seen": 1798839722.9299715,
+      "last_score": 79.09,
+      "family": 4,
+      "colo": "IAD",
+      "connect_ms": 15.62,
+      "speed_mbps": 4.774,
+      "port": 2083,
+      "segment": "172.64.152.0/24",
+      "p95_ms": 41.93,
+>>>>>>> origin/main
       "loss_rate": 0.0
     }
   }
