@@ -23,11 +23,24 @@ jobs:
 
       - name: 检查新鲜度
         id: freshness
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if python3 scripts/watchdog.py public/scan-state.json; then
-            echo "stale=false" >> $GITHUB_OUTPUT
-          else
+          # 不能只看 scan-state.json 的 last_success_epoch：本地手动扫描也会刷新它，
+          # 导致 watchdog 永远判定「新鲜」、Actions 实际已停摆数小时无人补。
+          # 改为按「最近一次 Scan run 的创建时间」判过期（>4h15m 即过期）。
+          LAST=$(gh run list --workflow=scan.yml --limit 1 --json createdAt --jq '.[0].createdAt' 2>/dev/null || echo "")
+          if [ -z "$LAST" ]; then
+            echo "no scan run found -> stale"
             echo "stale=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          AGE_MIN=$(( ( $(date +%s) - $(date -d "$LAST" +%s) ) / 60 ))
+          echo "last scan run: $LAST (${AGE_MIN} min ago)"
+          if [ "$AGE_MIN" -gt 255 ]; then
+            echo "stale=true" >> $GITHUB_OUTPUT
+          else
+            echo "stale=false" >> $GITHUB_OUTPUT
           fi
 
       - name: 检查是否有扫描在跑
